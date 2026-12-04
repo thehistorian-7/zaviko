@@ -544,7 +544,7 @@
     <!-- Collapsible Side Tab Space -->
     <aside class="side-drawer" id="sideDrawer" aria-label="Portal Navigation Tabs">
         <div class="drawer-header">
-            <span class="drawer-title">Zaviko Tabs</span>
+            <span class="drawer-title">Zavixo Tabs</span>
             <button class="close-drawer-btn" onclick="toggleDrawer(false)" aria-label="Close tabs">✕</button>
         </div>
 
@@ -573,7 +573,7 @@
 
     <div class="page-container">
         <header>
-            <h1>Zaviko Portal</h1>
+            <h1>Zavixo Portal</h1>
             <div class="welcome-banner">
                 <span>✨</span>
                 <span>Welcome! Suggestions are always welcome!</span>
@@ -618,7 +618,7 @@
             <!-- 1. Suggestions Adding Box -->
             <div class="box-card">
                 <h2>Suggestions Adding Box</h2>
-                <p>Suggestions are always welcome! Add a game recommendation or a change you want to see on Zaviko.</p>
+                <p>Suggestions are always welcome! Add a game recommendation or a change you want to see on Zavixo.</p>
 
                 <form id="suggestionForm" onsubmit="handleSuggestionSubmit(event)">
                     <div class="form-group">
@@ -672,7 +672,7 @@
         </section>
 
         <footer>
-            Zaviko Portal &bull; Powered by Cloudflare Pages
+            Zavixo Portal &bull; Powered by Cloudflare Pages
         </footer>
     </div>
 
@@ -777,14 +777,14 @@
 
         function getStoredSuggestions() {
             try {
-                return JSON.parse(localStorage.getItem('zaviko_suggestions') || '[]');
+                return JSON.parse(localStorage.getItem('zavixo_suggestions') || '[]');
             } catch {
                 return [];
             }
         }
 
         function saveSuggestions(list) {
-            localStorage.setItem('zaviko_suggestions', JSON.stringify(list));
+            localStorage.setItem('zavixo_suggestions', JSON.stringify(list));
         }
 
         function handleSuggestionSubmit(e) {
@@ -809,7 +809,7 @@
             saveSuggestions(existing);
 
             textInput.value = '';
-            statusEl.textContent = 'Suggestion added! Thanks for helping improve Zaviko.';
+            statusEl.textContent = 'Suggestion added! Thanks for helping improve Zavixo.';
 
             if (isInboxUnlocked) {
                 renderSuggestions();
