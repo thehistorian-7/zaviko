@@ -3,16 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zavixo | Game Portal</title>
+    <title>Zaviko | Game Portal</title>
     <style>
         :root {
             --bg-color: #090d16;
             --card-bg: #131c31;
             --card-border: #1e294b;
+            --sidebar-bg: #0d1424;
             --accent-blue: #38bdf8;
             --accent-purple: #818cf8;
+            --accent-green: #34d399;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
@@ -20,8 +26,159 @@
             background-color: var(--bg-color);
             color: var(--text-main);
             margin: 0;
-            padding: 40px 20px;
+            padding: 0;
             min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Side Tab Space & Drawer */
+        .side-tab-toggle {
+            position: fixed;
+            top: 24px;
+            left: 0;
+            z-index: 1100;
+            background: linear-gradient(135deg, #0284c7, #4f46e5);
+            color: #ffffff;
+            border: none;
+            border-top-right-radius: 12px;
+            border-bottom-right-radius: 12px;
+            padding: 12px 16px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .side-tab-toggle:hover {
+            transform: translateX(3px);
+        }
+
+        .side-drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--card-border);
+            z-index: 1200;
+            padding: 24px 16px;
+            transform: translateX(-100%);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 12px 0 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .side-drawer.open {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8px 16px 8px;
+            border-bottom: 1px solid var(--card-border);
+            margin-bottom: 8px;
+        }
+
+        .drawer-title {
+            font-weight: 800;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .close-drawer-btn {
+            background: rgba(148, 163, 184, 0.12);
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-drawer-btn:hover {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .tab-section-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            padding: 8px 10px 4px 10px;
+            font-weight: 700;
+        }
+
+        .nav-tab-btn,
+        .nav-tab-link {
+            width: 100%;
+            text-align: left;
+            background: rgba(19, 28, 49, 0.65);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.2s ease;
+        }
+
+        .nav-tab-btn:hover,
+        .nav-tab-btn.active,
+        .nav-tab-link:hover {
+            border-color: var(--accent-blue);
+            background: rgba(56, 189, 248, 0.14);
+            color: var(--accent-blue);
+            transform: translateX(3px);
+        }
+
+        .tab-tag {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(129, 140, 248, 0.18);
+            color: var(--accent-purple);
+            font-weight: 700;
+        }
+
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.65);
+            z-index: 1150;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .drawer-backdrop.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Main Page Wrapper */
+        .page-container {
+            padding: 48px 20px 60px 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -29,8 +186,8 @@
 
         header {
             text-align: center;
-            margin-bottom: 30px;
-            max-width: 600px;
+            margin-bottom: 24px;
+            max-width: 720px;
         }
 
         h1 {
@@ -42,10 +199,54 @@
             letter-spacing: -0.5px;
         }
 
+        .welcome-banner {
+            margin: 14px auto 0 auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.98rem;
+        }
+
         header p {
             color: var(--text-muted);
-            font-size: 1.1rem;
-            margin: 0;
+            font-size: 1.08rem;
+            margin: 12px 0 0 0;
+        }
+
+        /* Quick Featured Links Strip */
+        .featured-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 28px;
+            max-width: 1000px;
+        }
+
+        .featured-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .featured-pill:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-blue);
         }
 
         /* Filter Buttons Bar */
@@ -54,8 +255,8 @@
             flex-wrap: wrap;
             gap: 10px;
             justify-content: center;
-            margin-bottom: 40px;
-            max-width: 900px;
+            margin-bottom: 36px;
+            max-width: 960px;
         }
 
         .filter-btn {
@@ -107,6 +308,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 10px;
             margin-bottom: 14px;
         }
 
@@ -139,7 +341,7 @@
         }
 
         .badge {
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -147,11 +349,12 @@
             border-radius: 20px;
             background: rgba(129, 140, 248, 0.15);
             color: var(--accent-purple);
+            white-space: nowrap;
         }
 
         .card h3 {
             margin: 0;
-            font-size: 1.2rem;
+            font-size: 1.18rem;
             color: var(--text-main);
         }
 
@@ -171,11 +374,118 @@
         }
 
         .play-btn:hover {
-            opacity: 0.9;
+            opacity: 0.92;
         }
 
         .play-btn:active {
             transform: scale(0.98);
+        }
+
+        /* Suggestion Box Section */
+        .suggestion-panel {
+            width: 100%;
+            max-width: 760px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+            display: none;
+        }
+
+        .suggestion-panel.active {
+            display: block;
+        }
+
+        .suggestion-panel h2 {
+            margin: 0 0 8px 0;
+            font-size: 1.6rem;
+            color: var(--text-main);
+        }
+
+        .suggestion-panel p {
+            margin: 0 0 20px 0;
+            color: var(--text-muted);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+            background: var(--bg-color);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #0284c7, #4f46e5);
+            color: #ffffff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.92;
+        }
+
+        .status-msg {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: var(--accent-green);
+            min-height: 20px;
+        }
+
+        .saved-suggestions {
+            margin-top: 24px;
+            border-top: 1px solid var(--card-border);
+            padding-top: 18px;
+        }
+
+        .saved-suggestions h3 {
+            margin: 0 0 12px 0;
+            font-size: 1.05rem;
+            color: var(--accent-blue);
+        }
+
+        .suggestion-item {
+            background: rgba(9, 13, 22, 0.7);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+        }
+
+        .suggestion-meta {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
         }
 
         footer {
@@ -184,54 +494,192 @@
             font-size: 0.85rem;
             text-align: center;
         }
+
+        .hidden {
+            display: none !important;
+        }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>Zavixo Portal</h1>
-        <p>Instant high-performance browser games, curated for quick sessions, Zavixo, suggestions are always welcome!.</p>
-    </header>
+    <!-- Side Tab Space Button -->
+    <button class="side-tab-toggle" id="openDrawerBtn" onclick="toggleDrawer(true)">
+        <span>☰</span>
+        <span>Tabs</span>
+    </button>
 
-    <!-- Category Filter Bar -->
-    <div class="filters" id="filterContainer">
-        <button class="filter-btn active" onclick="filterGames('All')">All Games</button>
-        <button class="filter-btn" onclick="filterGames('Arcade')">Arcade</button>
-        <button class="filter-btn" onclick="filterGames('FPS')">FPS</button>
-        <button class="filter-btn" onclick="filterGames('Driving')">Driving</button>
-        <button class="filter-btn" onclick="filterGames('Runner/Platformer')">Runner & Platformer</button>
-        <button class="filter-btn" onclick="filterGames('Sports')">Sports</button>
-        <button class="filter-btn" onclick="filterGames('Simulation')">Simulation</button>
-        <button class="filter-btn" onclick="filterGames('Strategy')">Strategy</button>
+    <!-- Backdrop -->
+    <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+
+    <!-- Collapsible Side Tab Space -->
+    <aside class="side-drawer" id="sideDrawer" aria-label="Portal Navigation Tabs">
+        <div class="drawer-header">
+            <span class="drawer-title">Zaviko Tabs</span>
+            <button class="close-drawer-btn" onclick="toggleDrawer(false)" aria-label="Close tabs">✕</button>
+        </div>
+
+        <div class="tab-section-label">Portal Views</div>
+        <button class="nav-tab-btn active" id="tabHomeBtn" onclick="switchView('home')">
+            <span>🏠 Home (Games)</span>
+            <span class="tab-tag">Main</span>
+        </button>
+
+        <button class="nav-tab-btn" id="tabSuggestBtn" onclick="switchView('suggestions')">
+            <span>💡 Suggestion Box</span>
+            <span class="tab-tag">Inbox</span>
+        </button>
+
+        <div class="tab-section-label">Connected Apps</div>
+        <a class="nav-tab-link" href="https://zavixoai.pages.dev/" target="_blank" rel="noopener noreferrer">
+            <span>🤖 Zavixo AI</span>
+            <span class="tab-tag">AI</span>
+        </a>
+
+        <a class="nav-tab-link" href="https://zavxmanager.pages.dev/" target="_blank" rel="noopener noreferrer">
+            <span>⚽ Zavx Footy Manager</span>
+            <span class="tab-tag">Soccer</span>
+        </a>
+    </aside>
+
+    <div class="page-container">
+        <header>
+            <h1>Zaviko Portal</h1>
+            <div class="welcome-banner">
+                <span>✨</span>
+                <span>Welcome! Suggestions are always welcome!</span>
+            </div>
+            <p>Instant high-performance browser games, curated for quick sessions.</p>
+        </header>
+
+        <!-- Quick Featured Shortcuts -->
+        <div class="featured-bar">
+            <a href="https://zavixoai.pages.dev/" target="_blank" rel="noopener noreferrer" class="featured-pill">
+                <span>🤖</span>
+                <span>Zavixo AI</span>
+            </a>
+            <a href="https://zavxmanager.pages.dev/" target="_blank" rel="noopener noreferrer" class="featured-pill">
+                <span>⚽</span>
+                <span>Zavx Footy Manager</span>
+            </a>
+            <button type="button" class="featured-pill" style="cursor:pointer;" onclick="switchView('suggestions')">
+                <span>💡</span>
+                <span>Open Suggestion Box</span>
+            </button>
+        </div>
+
+        <!-- HOME VIEW: Filters + Games Grid -->
+        <div id="homeView" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+            <div class="filters" id="filterContainer">
+                <button class="filter-btn active" onclick="filterGames('All', event)">All Games</button>
+                <button class="filter-btn" onclick="filterGames('Arcade', event)">Arcade</button>
+                <button class="filter-btn" onclick="filterGames('FPS', event)">FPS</button>
+                <button class="filter-btn" onclick="filterGames('Driving', event)">Driving</button>
+                <button class="filter-btn" onclick="filterGames('Runner/Platformer', event)">Runner & Platformer</button>
+                <button class="filter-btn" onclick="filterGames('Sports', event)">Sports</button>
+                <button class="filter-btn" onclick="filterGames('Simulation', event)">Simulation</button>
+                <button class="filter-btn" onclick="filterGames('Strategy', event)">Strategy</button>
+            </div>
+
+            <div class="grid" id="gameGrid"></div>
+        </div>
+
+        <!-- SUGGESTION BOX VIEW -->
+        <section class="suggestion-panel" id="suggestionView" aria-label="Suggestion Box">
+            <h2>Suggestion Box</h2>
+            <p>Suggestions are always welcome! Share a game recommendation, a feature idea, or a change you want to see on Zaviko.</p>
+
+            <form id="suggestionForm" onsubmit="handleSuggestionSubmit(event)">
+                <div class="form-group">
+                    <label for="suggName">Your Name or Tag (Optional)</label>
+                    <input type="text" id="suggName" placeholder="e.g., Player1">
+                </div>
+
+                <div class="form-group">
+                    <label for="suggType">Suggestion Type</label>
+                    <select id="suggType">
+                        <option value="Game Recommendation">Game Recommendation</option>
+                        <option value="Site Change / Feature">Site Change / Feature</option>
+                        <option value="Bug / Link Fix">Bug / Link Fix</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="suggText">Your Suggestion</label>
+                    <textarea id="suggText" rows="4" required placeholder="Tell me what game or change you'd like to see..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Send Suggestion</button>
+                <div class="status-msg" id="suggStatus"></div>
+            </form>
+
+            <div class="saved-suggestions">
+                <h3>Recent Suggestions (Saved on This Device)</h3>
+                <div id="suggestionsList"></div>
+            </div>
+        </section>
+
+        <footer>
+            Zaviko Portal &bull; Powered by Cloudflare Pages
+        </footer>
     </div>
 
-    <!-- Game Cards Container -->
-    <div class="grid" id="gameGrid"></div>
-
-    <footer>
-        Zavixo Portal &bull; Powered by Cloudflare Pages
-    </footer>
-
     <script>
+        const DEFAULT_LOGO = 'https://tse4.mm.bing.net/th/id/OIP.lYsu4qJ-b9PH52AHJC-hGQHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3';
+
         const games = [
-          { name: 'Cookie Clicker', category: 'Arcade', logo: 'https://th.bing.com/th/id/OIP.YZ93ONwqbpvKzChx_OnNzAHaEN?w=296&h=180&c=7&r=0&o=7&dpr=1.7&pid=1.7&rm=3', fallback: '🍪', url: 'https://texasearlystatehood-mexicorule.blxcksoul111.workers.dev/' },
-          { name: 'Slow Roads', category: 'Driving', logo: 'https://th.bing.com/th/id/OIP.PZz_J-UROvuJtZg6ixK6jAHaEP?w=273&h=180&c=7&r=0&o=7&dpr=1.7&pid=1.7&rm=3', fallback: '🚗', url: 'https://texasearlystatehood-cordovarebellion.blxcksoul111.workers.dev/' },
-          { name: 'Alchemy 2', category: 'Simulation', logo: 'https://th.bing.com/th/id/OIP.QYkDd-pqSXxHOzZjgpZUnQAAAA?w=177&h=150&c=6&r=0&o=7&dpr=1.7&pid=1.7&rm=3', fallback: '🧪', url: 'https://texasearlystatehood-santafe.blxcksoul111.workers.dev/' },
-          { name: 'ShellShockers', category: 'FPS', logo: 'https://th.bing.com/th/id/OIP.H8kxKhzimUhMdRuO59SiVgHaD3?w=296&h=180&c=7&r=0&o=7&dpr=1.7&pid=1.7&rm=3', fallback: '🥚', url: 'https://texasearlystatehood-santanna.blxcksoul111.workers.dev/' },
-          { name: 'Classic Snake', category: 'Arcade', logo: 'data:image/webp;base64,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', fallback: '🐍', url: 'https://slyth.kabyik.dev/' },
-          { name: 'Subway Surfers', category: 'Runner/Platformer', logo: 'https://th.bing.com/th/id/OIP.FvlDbPU8a2fpPynlfh1HRgAAAA?w=170&h=180&c=7&r=0&o=7&dpr=1.7&pid=1.7&rm=3', fallback: '🛹', url: 'https://texasearlystatehood-gcc.blxcksoul111.workers.dev/' },
-          { name: 'Bounce', category: 'Runner/Platformer', logo: 'https://th.bing.com/th/id/OIP.LGn6rDN7CsGbr3iyScmigwHaHa?w=186&h=186&c=7&r=0&o=7&dpr=1.7&pid=1.7&rm=3', fallback: '⚽', url: 'https://texasearlystatehood-ma.blxcksoul111.workers.dev/' },
-          { name: 'Basketball Stars', category: 'Sports', logo: 'https://th.bing.com/th/id/OIP.Z5mLWD_YE69ZOSxLG5pxywHaHa?w=169&h=180&c=7&r=0&o=7&dpr=1.7&pid=1.7&rm=3', fallback: '🏀', url: 'https://texasearlystatehood-houston.blxcksoul111.workers.dev/' },
-          { name: 'Pako Highway', category: 'Driving', logo: 'https://th.bing.com/th/id/OIP.5QbUNcxP5K_UguVCrrANwQHaEK?w=318&h=180&c=7&r=0&o=7&dpr=1.7&pid=1.7&rm=3', fallback: '🏎️', url: 'https://texasearlystatehood-haden-ed.blxcksoul111.workers.dev/' },
-          { name: 'Retro Bowl', category: 'Sports', logo: 'https://th.bing.com/th/id/OIP.kVhr19z4KymOjV3-xb3qkAHaHa?w=148&h=180&c=7&r=0&o=7&dpr=1.7&pid=1.7&rm=3', fallback: '🏈', url: 'https://texasearlystatehood-mire-lamar.blxcksoul111.workers.dev/' },
-          { name: 'Flappy Bird', category: 'Arcade', logo: 'https://th.bing.com/th/id/OIP.QqzqQ2tS2MJm0moTTXNEeAHaDt?w=324&h=175&c=7&r=0&o=7&dpr=1.7&pid=1.7&rm=3', fallback: '🐦', url: 'https://texasearlystatehood-loren-zavala.blxcksoul111.workers.dev/' },
-          { name: 'Sci-Fi Shooter', category: 'FPS', logo: 'https://th.bing.com/th/id/OIP.kgGwNyx2lpL3nvalTtN1-QHaHa?w=201&h=202&c=7&r=0&o=7&dpr=1.7&pid=1.7&rm=3', fallback: '🚀', url: 'https://texasearlystatehood-an-jones.blxcksoul111.workers.dev/' },
-          { name: 'FPS Shooter', category: 'FPS', logo: 'https://th.bing.com/th/id/OIP.h-mlz5o3ccZQG5E4ktVZFgHaD3?w=317&h=180&c=7&r=0&o=7&dpr=1.7&pid=1.7&rm=3', fallback: '🎯', url: 'https://texasearlystatehood-ed-burl.blxcksoul111.workers.dev/' },
-          { name: 'RocketLauncherSim', category: 'Simulation', logo: 'https://tse3.mm.bing.net/th/id/OIP.B9AJHDFsyRmePAqaopl_UQHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', fallback: '🛰️', url: 'https://texasearlystatehood-tejanos.blxcksoul111.workers.dev/' },
-          { name: 'OpenFront', category: 'Strategy', logo: 'https://th.bing.com/th/id/OIP.x3QxswgJEQSFPOhWWjzWtgAAAA?w=316&h=152&c=7&r=0&o=7&dpr=1.7&pid=1.7&rm=3', fallback: '🗺️', url: 'https://texasearlystatehood-natives.blxcksoul111.workers.dev/' },
-          { name: 'SpeedStar', category: 'Runner/Platformer', logo: 'https://th.bing.com/th/id/OIP.p4oK_J5ggaueOO5mF72ssAAAAA?w=303&h=180&c=7&r=0&o=7&dpr=1.7&pid=1.7&rm=3', fallback: '⚡', url: 'https://texasearlystatehood-black.blxcksoul111.workers.dev/' },
-          { name: 'Liquid Soccer', category: 'Sports', logo: 'https://th.bing.com/th/id/OIP.LHy3B7Wu3zszaKpORw46KgHaEP?w=270&h=180&c=7&r=0&o=7&dpr=1.7&pid=1.7&rm=3', fallback: '⚽', url: 'https://texasearlystatehood-capital.blxcksoul111.workers.dev/' }
+          { name: 'Zavx Footy Manager', category: 'Sports', logo: DEFAULT_LOGO, fallback: '⚽', url: 'https://zavxmanager.pages.dev/' },
+          { name: 'Cookie Clicker', category: 'Arcade', logo: DEFAULT_LOGO, fallback: '🍪', url: 'https://texasearlystatehood-mexicorule.blxcksoul111.workers.dev/' },
+          { name: 'Slow Roads', category: 'Driving', logo: DEFAULT_LOGO, fallback: '🚗', url: 'https://texasearlystatehood-cordovarebellion.blxcksoul111.workers.dev/' },
+          { name: 'Alchemy 2', category: 'Simulation', logo: DEFAULT_LOGO, fallback: '🧪', url: 'https://texasearlystatehood-santafe.blxcksoul111.workers.dev/' },
+          { name: 'ShellShockers', category: 'FPS', logo: DEFAULT_LOGO, fallback: '🥚', url: 'https://texasearlystatehood-santanna.blxcksoul111.workers.dev/' },
+          { name: 'Classic Snake', category: 'Arcade', logo: DEFAULT_LOGO, fallback: '🐍', url: 'https://slyth.kabyik.dev/' },
+          { name: 'Subway Surfers', category: 'Runner/Platformer', logo: DEFAULT_LOGO, fallback: '🛹', url: 'https://texasearlystatehood-gcc.blxcksoul111.workers.dev/' },
+          { name: 'Bounce', category: 'Runner/Platformer', logo: DEFAULT_LOGO, fallback: '⚽', url: 'https://texasearlystatehood-ma.blxcksoul111.workers.dev/' },
+          { name: 'Basketball Stars', category: 'Sports', logo: DEFAULT_LOGO, fallback: '🏀', url: 'https://texasearlystatehood-houston.blxcksoul111.workers.dev/' },
+          { name: 'Pako Highway', category: 'Driving', logo: DEFAULT_LOGO, fallback: '🏎️', url: 'https://texasearlystatehood-haden-ed.blxcksoul111.workers.dev/' },
+          { name: 'Retro Bowl', category: 'Sports', logo: DEFAULT_LOGO, fallback: '🏈', url: 'https://texasearlystatehood-mire-lamar.blxcksoul111.workers.dev/' },
+          { name: 'Flappy Bird', category: 'Arcade', logo: DEFAULT_LOGO, fallback: '🐦', url: 'https://texasearlystatehood-loren-zavala.blxcksoul111.workers.dev/' },
+          { name: 'Sci-Fi Shooter', category: 'FPS', logo: DEFAULT_LOGO, fallback: '🚀', url: 'https://texasearlystatehood-an-jones.blxcksoul111.workers.dev/' },
+          { name: 'FPS Shooter', category: 'FPS', logo: DEFAULT_LOGO, fallback: '🎯', url: 'https://texasearlystatehood-ed-burl.blxcksoul111.workers.dev/' },
+          { name: 'RocketLauncherSim', category: 'Simulation', logo: DEFAULT_LOGO, fallback: '🛰️', url: 'https://texasearlystatehood-tejanos.blxcksoul111.workers.dev/' },
+          { name: 'OpenFront', category: 'Strategy', logo: DEFAULT_LOGO, fallback: '🗺️', url: 'https://texasearlystatehood-natives.blxcksoul111.workers.dev/' },
+          { name: 'SpeedStar', category: 'Runner/Platformer', logo: DEFAULT_LOGO, fallback: '⚡', url: 'https://texasearlystatehood-black.blxcksoul111.workers.dev/' },
+          { name: 'Liquid Soccer', category: 'Sports', logo: DEFAULT_LOGO, fallback: '⚽', url: 'https://texasearlystatehood-capital.blxcksoul111.workers.dev/' }
         ];
+
+        function toggleDrawer(open) {
+            const drawer = document.getElementById('sideDrawer');
+            const backdrop = document.getElementById('drawerBackdrop');
+            if (open) {
+                drawer.classList.add('open');
+                backdrop.classList.add('show');
+            } else {
+                drawer.classList.remove('open');
+                backdrop.classList.remove('show');
+            }
+        }
+
+        function switchView(viewName) {
+            const homeView = document.getElementById('homeView');
+            const suggestionView = document.getElementById('suggestionView');
+            const homeBtn = document.getElementById('tabHomeBtn');
+            const suggestBtn = document.getElementById('tabSuggestBtn');
+
+            if (viewName === 'suggestions') {
+                homeView.classList.add('hidden');
+                suggestionView.classList.add('active');
+                homeBtn.classList.remove('active');
+                suggestBtn.classList.add('active');
+                renderSuggestions();
+            } else {
+                suggestionView.classList.remove('active');
+                homeView.classList.remove('hidden');
+                suggestBtn.classList.remove('active');
+                homeBtn.classList.add('active');
+            }
+
+            toggleDrawer(false);
+        }
 
         function renderGames(filter = 'All') {
             const grid = document.getElementById('gameGrid');
@@ -242,8 +690,8 @@
             filtered.forEach(game => {
                 const card = document.createElement('div');
                 card.className = 'card';
-                
-                const logoHtml = game.logo 
+
+                const logoHtml = game.logo
                     ? `<img src="${game.logo}" alt="${game.name}" class="game-logo" onerror="this.outerHTML='<div class=\\'fallback-icon\\'>${game.fallback || '🎮'}</div>'">`
                     : `<div class="fallback-icon">${game.fallback || '🎮'}</div>`;
 
@@ -257,20 +705,84 @@
                             <span class="badge">${game.category}</span>
                         </div>
                     </div>
-                    <a href="${game.url}" target="_blank" class="play-btn">Play Now</a>
+                    <a href="${game.url}" target="_blank" rel="noopener noreferrer" class="play-btn">Play Now</a>
                 `;
                 grid.appendChild(card);
             });
         }
 
-        function filterGames(category) {
+        function filterGames(category, evt) {
             document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            if (evt && evt.target) {
+                evt.target.classList.add('active');
+            }
             renderGames(category);
+        }
+
+        function getStoredSuggestions() {
+            try {
+                return JSON.parse(localStorage.getItem('zaviko_suggestions') || '[]');
+            } catch {
+                return [];
+            }
+        }
+
+        function saveSuggestions(list) {
+            localStorage.setItem('zaviko_suggestions', JSON.stringify(list));
+        }
+
+        function handleSuggestionSubmit(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('suggName');
+            const typeInput = document.getElementById('suggType');
+            const textInput = document.getElementById('suggText');
+            const statusEl = document.getElementById('suggStatus');
+
+            const text = textInput.value.trim();
+            if (!text) return;
+
+            const newItem = {
+                author: nameInput.value.trim() || 'Anonymous',
+                type: typeInput.value,
+                text,
+                date: new Date().toLocaleDateString()
+            };
+
+            const existing = getStoredSuggestions();
+            existing.unshift(newItem);
+            saveSuggestions(existing);
+
+            textInput.value = '';
+            statusEl.textContent = 'Suggestion saved! Thanks for helping improve Zaviko.';
+            renderSuggestions();
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function renderSuggestions() {
+            const listEl = document.getElementById('suggestionsList');
+            const items = getStoredSuggestions();
+
+            if (!items.length) {
+                listEl.innerHTML = '<div class="suggestion-item"><div class="suggestion-meta">No suggestions yet — drop the first one above!</div></div>';
+                return;
+            }
+
+            listEl.innerHTML = items.map(item => `
+                <div class="suggestion-item">
+                    <div class="suggestion-meta"><strong>${escapeHtml(item.author)}</strong> &bull; ${escapeHtml(item.type)} &bull; ${escapeHtml(item.date)}</div>
+                    <div>${escapeHtml(item.text)}</div>
+                </div>
+            `).join('');
         }
 
         // Initial render on load
         renderGames('All');
+        renderSuggestions();
     </script>
 </body>
 </html>
