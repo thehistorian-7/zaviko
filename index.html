@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+\<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -18,7 +18,7 @@
             --text-muted: #94a3b8;
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
         }
 
@@ -677,7 +677,6 @@
     </div>
 
     <script>
-        const INBOX_PASSWORD = 'Zizou1';
         const DEFAULT_LOGO = 'https://tse4.mm.bing.net/th/id/OIP.lYsu4qJ-b9PH52AHJC-hGQHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3';
 
         const games = [
@@ -702,6 +701,7 @@
         ];
 
         let isInboxUnlocked = false;
+        let savedInboxKey = '';
 
         function toggleDrawer(open) {
             const drawer = document.getElementById('sideDrawer');
@@ -775,19 +775,7 @@
             renderGames(category);
         }
 
-        function getStoredSuggestions() {
-            try {
-                return JSON.parse(localStorage.getItem('zavixo_suggestions') || '[]');
-            } catch {
-                return [];
-            }
-        }
-
-        function saveSuggestions(list) {
-            localStorage.setItem('zavixo_suggestions', JSON.stringify(list));
-        }
-
-        function handleSuggestionSubmit(e) {
+        async function handleSuggestionSubmit(e) {
             e.preventDefault();
             const nameInput = document.getElementById('suggName');
             const typeInput = document.getElementById('suggType');
@@ -797,42 +785,60 @@
             const text = textInput.value.trim();
             if (!text) return;
 
-            const newItem = {
-                author: nameInput.value.trim() || 'Anonymous',
-                type: typeInput.value,
-                text,
-                date: new Date().toLocaleDateString()
-            };
+            statusEl.textContent = 'Sending suggestion...';
 
-            const existing = getStoredSuggestions();
-            existing.unshift(newItem);
-            saveSuggestions(existing);
+            try {
+                const res = await fetch('/api/suggest', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: nameInput.value.trim() || 'Anonymous',
+                        category: typeInput.value,
+                        message: text
+                    })
+                });
 
-            textInput.value = '';
-            statusEl.textContent = 'Suggestion added! Thanks for helping improve Zavixo.';
+                if (!res.ok) {
+                    statusEl.textContent = 'Could not send suggestion right now.';
+                    return;
+                }
 
-            if (isInboxUnlocked) {
-                renderSuggestions();
+                textInput.value = '';
+                statusEl.textContent = 'Suggestion added! Thanks for helping improve Zavixo.';
+
+                if (isInboxUnlocked) {
+                    renderSuggestions();
+                }
+            } catch {
+                statusEl.textContent = 'Network error while sending suggestion.';
             }
         }
 
-        function handleUnlockInbox(e) {
+        async function handleUnlockInbox(e) {
             e.preventDefault();
             const input = document.getElementById('inboxPasswordInput');
             const errorEl = document.getElementById('inboxErrorMsg');
+            const enteredKey = input.value;
 
-            if (input.value === INBOX_PASSWORD) {
-                isInboxUnlocked = true;
-                input.value = '';
-                errorEl.textContent = '';
-                syncInboxState();
-            } else {
-                errorEl.textContent = 'Incorrect password. Try again.';
+            try {
+                const res = await fetch(`/api/suggest?key=${encodeURIComponent(enteredKey)}`);
+                if (res.ok) {
+                    isInboxUnlocked = true;
+                    savedInboxKey = enteredKey;
+                    input.value = '';
+                    errorEl.textContent = '';
+                    syncInboxState();
+                } else {
+                    errorEl.textContent = 'Incorrect password. Try again.';
+                }
+            } catch {
+                errorEl.textContent = 'Network error unlocking inbox.';
             }
         }
 
         function lockInbox() {
             isInboxUnlocked = false;
+            savedInboxKey = '';
             document.getElementById('inboxErrorMsg').textContent = '';
             syncInboxState();
         }
@@ -857,21 +863,32 @@
             return div.innerHTML;
         }
 
-        function renderSuggestions() {
+        async function renderSuggestions() {
             const listEl = document.getElementById('suggestionsList');
-            const items = getStoredSuggestions();
+            listEl.innerHTML = '<div class="suggestion-item"><div class="suggestion-meta">Loading suggestions...</div></div>';
 
-            if (!items.length) {
-                listEl.innerHTML = '<div class="suggestion-item"><div class="suggestion-meta">No suggestions yet.</div></div>';
-                return;
+            try {
+                const res = await fetch(`/api/suggest?key=${encodeURIComponent(savedInboxKey)}`);
+                if (!res.ok) {
+                    listEl.innerHTML = '<div class="suggestion-item"><div class="suggestion-meta">Unable to load inbox.</div></div>';
+                    return;
+                }
+
+                const items = await res.json();
+                if (!items.length) {
+                    listEl.innerHTML = '<div class="suggestion-item"><div class="suggestion-meta">No suggestions yet.</div></div>';
+                    return;
+                }
+
+                listEl.innerHTML = items.map(item => `
+                    <div class="suggestion-item">
+                        <div class="suggestion-meta"><strong>${escapeHtml(item.name || 'Anonymous')}</strong> &bull; ${escapeHtml(item.category || 'General')} &bull; ${escapeHtml(new Date(item.date).toLocaleDateString())}</div>
+                        <div>${escapeHtml(item.message || '')}</div>
+                    </div>
+                `).join('');
+            } catch {
+                listEl.innerHTML = '<div class="suggestion-item"><div class="suggestion-meta">Network error loading inbox.</div></div>';
             }
-
-            listEl.innerHTML = items.map(item => `
-                <div class="suggestion-item">
-                    <div class="suggestion-meta"><strong>${escapeHtml(item.author)}</strong> &bull; ${escapeHtml(item.type)} &bull; ${escapeHtml(item.date)}</div>
-                    <div>${escapeHtml(item.text)}</div>
-                </div>
-            `).join('');
         }
 
         // Initial render on load
