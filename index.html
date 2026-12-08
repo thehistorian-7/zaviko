@@ -3,38 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zavx FC Manager</title>
+  <title>ZAVX — Hub &amp; Portal</title>
   <style>
     :root {
-      --bg: #07030e;
-      --bg-grad: radial-gradient(circle at top right, #2e1065, #120624 50%, #06020c 100%);
+      --bg-grad: radial-gradient(circle at top right, #2e1065, #120624 52%, #06020c 100%);
       --header-bg: rgba(12, 5, 24, 0.88);
-      --nav-bg: rgba(16, 7, 32, 0.65);
-      --input-bg: rgba(38, 14, 72, 0.8);
+      --nav-bg: rgba(16, 7, 32, 0.72);
+      --input-bg: rgba(38, 14, 72, 0.82);
       --panel: rgba(20, 9, 38, 0.92);
-      --panel-2: rgba(34, 14, 64, 0.72);
+      --panel-2: rgba(34, 14, 64, 0.74);
       --border: rgba(168, 85, 247, 0.28);
       --accent: #a855f7;
       --accent-2: #e879f9;
       --btn-grad: linear-gradient(135deg, #9333ea, #6b21a8);
       --nav-active-grad: linear-gradient(135deg, #7e22ce, #581c87);
-      --hero-grad: linear-gradient(135deg, rgba(88, 28, 135, 0.45), rgba(15, 6, 29, 0.9));
+      --hero-grad: linear-gradient(135deg, rgba(88, 28, 135, 0.45), rgba(15, 6, 29, 0.92));
       --text: #f3e8ff;
       --muted: #b794f4;
       --green: #34d399;
       --amber: #fbbf24;
       --red: #f87171;
-      --blue: #60a5fa;
     }
+
     body.theme-navy {
-      --bg: #040914;
       --bg-grad: radial-gradient(circle at top right, #172554, #091326 52%, #040812 100%);
       --header-bg: rgba(6, 14, 30, 0.9);
-      --nav-bg: rgba(8, 18, 38, 0.72);
-      --input-bg: rgba(15, 34, 68, 0.85);
+      --nav-bg: rgba(8, 18, 38, 0.76);
+      --input-bg: rgba(15, 34, 68, 0.86);
       --panel: rgba(9, 21, 44, 0.94);
-      --panel-2: rgba(15, 34, 68, 0.76);
-      --border: rgba(59, 130, 246, 0.32);
+      --panel-2: rgba(15, 34, 68, 0.78);
+      --border: rgba(59, 130, 246, 0.34);
       --accent: #3b82f6;
       --accent-2: #7dd3fc;
       --btn-grad: linear-gradient(135deg, #2563eb, #1d4ed8);
@@ -43,7 +41,14 @@
       --text: #eff6ff;
       --muted: #93c5fd;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
     body {
       background: var(--bg-grad);
       color: var(--text);
@@ -51,11 +56,12 @@
       display: flex;
       flex-direction: column;
     }
+
     header {
       background: var(--header-bg);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 22px;
+      padding: 14px 24px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -65,88 +71,152 @@
       top: 0;
       z-index: 20;
     }
-    .club-head { display: flex; align-items: center; gap: 12px; }
-    .club-title h1 {
-      font-size: 1.2rem;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--btn-grad);
+      border: 1px solid var(--accent-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
       font-weight: 800;
       background: linear-gradient(90deg, var(--accent-2), var(--accent));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .club-sub { font-size: 0.8rem; color: var(--muted); }
-    .top-stats { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .pill {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 600;
+
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--muted);
     }
-    .pill span { color: var(--accent-2); }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
     nav {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      padding: 12px 22px;
+      padding: 12px 24px;
       background: var(--nav-bg);
       border-bottom: 1px solid var(--border);
     }
+
     nav button {
       background: transparent;
       color: var(--muted);
       border: 1px solid transparent;
-      padding: 8px 14px;
+      padding: 8px 15px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: 0.18s;
     }
-    nav button:hover { color: #fff; background: rgba(148, 163, 184, 0.16); }
+
+    nav button:hover {
+      color: #fff;
+      background: rgba(148, 163, 184, 0.15);
+    }
+
     nav button.active {
       background: var(--nav-active-grad);
       color: #fff;
       border-color: var(--accent-2);
     }
-    nav button.boost-btn {
-      color: var(--amber);
-      border-color: rgba(251, 191, 36, 0.35);
-      background: rgba(251, 191, 36, 0.08);
-    }
-    nav button.boost-btn.active {
-      background: linear-gradient(135deg, #d97706, #92400e);
-      color: #fff;
-      border-color: var(--amber);
-    }
+
     main {
-      max-width: 1240px;
+      max-width: 1120px;
       width: 100%;
       margin: 0 auto;
-      padding: 20px;
+      padding: 24px;
       flex: 1;
     }
-    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
-    @media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
+
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.35);
-      margin-bottom: 18px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      margin-bottom: 20px;
     }
+
     .card h2 {
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       margin-bottom: 12px;
-      color: var(--text);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
       flex-wrap: wrap;
+      gap: 10px;
     }
+
+    .hero {
+      background: var(--hero-grad);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .tile {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tile h3 {
+      font-size: 0.98rem;
+    }
+
+    .tile p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
     .btn {
       background: var(--btn-grad);
       color: #fff;
@@ -157,2236 +227,396 @@
       font-size: 0.85rem;
       cursor: pointer;
       transition: 0.18s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
-    .btn:hover:not(:disabled) { filter: brightness(1.15); transform: translateY(-1px); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-secondary { background: var(--panel-2); border-color: var(--border); }
-    .btn-gold { background: linear-gradient(135deg, #f59e0b, #b45309); color: #090312; border-color: rgba(251, 191, 36, 0.6); }
-    .btn-green { background: linear-gradient(135deg, #10b981, #047857); color: #fff; border-color: rgba(52, 211, 153, 0.5); }
-    .btn-danger { background: rgba(153, 27, 27, 0.65); border-color: rgba(248, 113, 113, 0.4); }
-    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
-    .sim-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-    select, input[type="text"], input[type="number"], input[type="password"], input[type="email"], textarea {
+
+    .btn:hover {
+      filter: brightness(1.14);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--panel-2);
+      border-color: var(--border);
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, #10b981, #047857);
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    textarea {
+      width: 100%;
       background: var(--input-bg);
       color: #fff;
       border: 1px solid var(--border);
-      padding: 8px 11px;
+      padding: 9px 12px;
       border-radius: 9px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       outline: none;
     }
-    textarea { width: 100%; min-height: 92px; resize: vertical; }
-    .line-box {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
     }
-    .line-box.risk-high {
-      border-color: rgba(248, 113, 113, 0.65);
-      background: rgba(69, 10, 24, 0.45);
-    }
-    .line-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-    .line-val {
-      color: var(--accent-2);
-      font-variant-numeric: tabular-nums;
-    }
-    .line-val.danger { color: var(--red); }
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-    .line-hint {
-      font-size: 0.74rem;
+
+    label {
+      display: block;
+      font-size: 0.78rem;
       color: var(--muted);
-      margin-top: 4px;
+      margin-bottom: 5px;
+      font-weight: 600;
     }
-    .stat-mini {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text);
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      padding: 2px 6px;
-      border-radius: 6px;
-      margin-right: 3px;
-      font-variant-numeric: tabular-nums;
+
+    .field {
+      margin-bottom: 12px;
+      max-width: 680px;
     }
-    .rel-tag {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-    }
-    .rel-derby { background: rgba(248, 113, 113, 0.22); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.45); }
-    .rel-rival { background: rgba(251, 191, 36, 0.22); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); }
-    .rel-abroad { background: rgba(232, 121, 249, 0.22); color: #f5d0fe; border: 1px solid rgba(232, 121, 249, 0.45); }
-    .rel-neutral { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
-    th, td { padding: 8px 7px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.4px; }
-    tr.zavx-row { background: var(--panel-2); font-weight: 700; }
-    .pos-badge {
-      display: inline-block;
-      min-width: 34px;
-      text-align: center;
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-size: 0.74rem;
-      font-weight: 800;
-    }
-    .pos-GK { background: rgba(251, 191, 36, 0.2); color: #fcd34d; }
-    .pos-DEF { background: rgba(96, 165, 250, 0.2); color: #93c5fd; }
-    .pos-MID { background: rgba(52, 211, 153, 0.2); color: #6ee7b7; }
-    .pos-FWD { background: rgba(244, 114, 182, 0.22); color: #f9a8d4; }
-    .ovr-pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 7px;
-      font-weight: 800;
-      font-size: 0.8rem;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: #fff;
-    }
-    .ovr-elite { background: var(--btn-grad); }
-    .ovr-wk { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; }
-    .zone-ucl { border-left: 4px solid var(--blue); }
-    .zone-uel { border-left: 4px solid var(--amber); }
-    .zone-uecl { border-left: 4px solid var(--green); }
-    .zone-rel { border-left: 4px solid var(--red); }
-    .zone-prom { border-left: 4px solid var(--green); }
-    .zone-po { border-left: 4px solid var(--amber); }
-    .match-feed {
-      max-height: 280px;
-      overflow-y: auto;
+
+    .feed {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+      margin-top: 12px;
     }
+
     .feed-item {
       background: var(--panel-2);
       border: 1px solid var(--border);
-      padding: 9px 12px;
       border-radius: 10px;
-      font-size: 0.83rem;
-      line-height: 1.4;
+      padding: 11px 14px;
+      font-size: 0.86rem;
+      line-height: 1.45;
     }
-    .feed-item.highlight { border-color: var(--accent-2); }
-    .fixture-hero {
-      background: var(--hero-grad);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      text-align: center;
+
+    .status-ok {
+      color: var(--green);
+      font-size: 0.85rem;
+      margin-top: 8px;
     }
-    .fixture-teams { font-size: 1.15rem; font-weight: 800; margin: 8px 0; }
-    .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.76rem; color: var(--muted); margin-top: 10px; }
-    .legend span::before { content: "■ "; }
-    .l-ucl::before { color: var(--blue); }
-    .l-uel::before { color: var(--amber); }
-    .l-uecl::before { color: var(--green); }
-    .l-rel::before { color: var(--red); }
-    .scout-card {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+
+    .status-err {
+      color: var(--red);
+      font-size: 0.85rem;
+      margin-top: 8px;
     }
-    .prospect-row {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-    }
-    .status-ok { color: var(--green); font-size: 0.84rem; margin-top: 8px; }
-    .status-err { color: var(--red); font-size: 0.84rem; margin-top: 8px; }
-    .hidden { display: none; }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 1, 10, 0.85);
-      z-index: 80;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-backdrop.hidden { display: none; }
-    .modal-card {
-      width: 100%;
-      max-width: 780px;
-      max-height: 86vh;
-      overflow-y: auto;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-    .bind-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .bind-row {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
+
+    .hidden {
+      display: none;
     }
   </style>
 </head>
 <body>
-
-<header>
-  <div class="club-head">
-    <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="zavxGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#9333EA"/>
-          <stop offset="100%" stop-color="#1E0936"/>
-        </linearGradient>
-      </defs>
-      <path d="M32 4L56 14V32C56 46.5 45.5 56.5 32 60C18.5 56.5 8 46.5 8 32V14L32 4Z" fill="#090412" stroke="#C084FC" stroke-width="3"/>
-      <path d="M32 9L51 17V31.5C51 43.2 42.6 51.5 32 54.6C21.4 51.5 13 43.2 13 31.5V17L32 9Z" fill="url(#zavxGrad)"/>
-      <path d="M21 21H43L25 39H43" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="32" cy="46" r="2.5" fill="#F472B6"/>
-    </svg>
-    <div class="club-title">
-      <h1>ZAVX UNITED FC</h1>
-      <div class="club-sub" id="header-sub">Season 2026/27 • Premier League • Matchweek 1</div>
-    </div>
-  </div>
-  <div class="top-stats">
-    <div class="pill">OVR: <span id="stat-ovr">75</span></div>
-    <div class="pill">Budget: <span id="stat-budget">£65.0M</span></div>
-    <div class="pill">Window: <span id="stat-window">OPEN</span></div>
-    <div class="pill">Europe: <span id="stat-euro">None</span></div>
-    <button class="btn btn-secondary btn-sm" id="btn-theme-toggle" onclick="toggleTheme()">Theme: Purple</button>
-    <button class="btn btn-secondary btn-sm" onclick="openKeybindModal()">Keybinds</button>
-    <button class="btn btn-danger btn-sm" onclick="resetCareer()">New Career</button>
-  </div>
-</header>
-
-<nav id="nav-tabs">
-  <button class="active" onclick="switchTab('dashboard', this)">Dashboard</button>
-  <button onclick="switchTab('squad', this)">Squad &amp; Tactics</button>
-  <button onclick="switchTab('transfers', this)">Transfers</button>
-  <button onclick="switchTab('academy', this)">Youth Academy</button>
-  <button onclick="switchTab('relationships', this)">Rivalries &amp; Relations</button>
-  <button onclick="switchTab('tables', this)">League Tables</button>
-  <button onclick="switchTab('uefa', this)">UEFA Competitions</button>
-  <button onclick="switchTab('history', this)">Club History</button>
-  <button onclick="switchTab('spread', this)">Spread via Email</button>
-  <button onclick="switchTab('suggestions', this)">Suggestion Box</button>
-  <button class="boost-btn" onclick="switchTab('booster', this)">⚡ Booster</button>
-</nav>
-
-<main>
-  <!-- DASHBOARD -->
-  <section id="tab-dashboard">
-    <div class="grid-2">
+  <header>
+    <div class="brand">
+      <div class="brand-badge">Z</div>
       <div>
-        <div class="card">
-          <h2>Next Fixture <span id="dash-comp-tag" style="font-size:0.78rem;color:var(--accent-2)">Premier League</span></h2>
-          <div class="fixture-hero" id="next-fixture-box"></div>
-          <div class="sim-bar">
-            <button class="btn" id="btn-sim-week" onclick="simulateWeek()">Sim Matchweek</button>
-            <button class="btn btn-secondary" id="btn-sim-5" onclick="simulateMulti(5)">Sim 5 Weeks</button>
-            <button class="btn btn-secondary" id="btn-sim-season" onclick="simulateRestOfSeason()">Sim to Season End</button>
-            <button class="btn hidden" id="btn-next-season" onclick="advanceSeason()">Start Next Season →</button>
+        <h1>ZAVX</h1>
+        <p id="theme-subtitle">Classic Zavx Purple / Black Layout</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-secondary btn-sm" id="btn-theme-toggle" onclick="toggleTheme()">
+        Switch to Blue / Navy
+      </button>
+    </div>
+  </header>
+
+  <nav id="main-nav">
+    <button type="button" class="active" onclick="switchTab('home', this)">Home</button>
+    <button type="button" onclick="switchTab('spread', this)">Spread via Email</button>
+    <button type="button" onclick="switchTab('suggestions', this)">Suggestion Box</button>
+  </nav>
+
+  <main>
+    <!-- HOME TAB -->
+    <section id="tab-home">
+      <div class="card">
+        <div class="hero">
+          <h2>Welcome to Zavx</h2>
+          <p>
+            Switch between the classic Zavx purple/black look and a blue/navy theme anytime, share the site via email, or unlock the Suggestion Box.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="tile">
+            <div>
+              <h3>Layout Colors</h3>
+              <p>Toggle between the classic Zavx purple/black palette and a blue/navy layout.</p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleTheme()">Toggle Theme</button>
+            </div>
+          </div>
+
+          <div class="tile">
+            <div>
+              <h3>Spread via Email</h3>
+              <p>Share <strong>https://zavx-spread.pages.dev/</strong> by email or copy a ready-to-send message.</p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-sm" onclick="openTabByName('spread')">Open Email Tab</button>
+            </div>
+          </div>
+
+          <div class="tile">
+            <div>
+              <h3>Suggestion Box</h3>
+              <p>Protected access tab for submitting and viewing suggestions.</p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-sm" onclick="openTabByName('suggestions')">Open Suggestion Box</button>
+            </div>
           </div>
         </div>
-
-        <div class="card">
-          <h2>Latest Matchday Results</h2>
-          <div class="match-feed" id="results-feed"></div>
-        </div>
       </div>
+    </section>
 
-      <div>
-        <div class="card">
-          <h2>Current League Snapshot</h2>
-          <div style="overflow-x:auto">
-            <table id="mini-table"></table>
-          </div>
+    <!-- SPREAD VIA EMAIL TAB -->
+    <section id="tab-spread" class="hidden">
+      <div class="card">
+        <h2>Spread Zavx via Email</h2>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:14px;">
+          Share link: <strong>https://zavx-spread.pages.dev/</strong>
+        </p>
+
+        <div class="field">
+          <label for="email-to">Recipient Email (Optional)</label>
+          <input type="email" id="email-to" placeholder="friend@example.com" />
         </div>
 
-        <div class="card">
-          <h2>Board &amp; Season News</h2>
-          <div class="match-feed" id="news-feed" style="max-height:190px"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SQUAD & TACTICS -->
-  <section id="tab-squad" class="hidden">
-    <div class="card">
-      <h2>
-        <span>Zavx United First Team (Top 11 Auto-Selected by OVR)</span>
-        <span style="font-size:0.78rem;color:var(--accent-2)" id="tactic-summary-label"></span>
-      </h2>
-
-      <div class="grid-3" style="margin-bottom:14px;">
-        <div>
-          <label style="display:block;font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Pressing &amp; Build-Up Style</label>
-          <select id="tactic-style" style="width:100%" onchange="updateTacticSettings()">
-            <option value="High Press">High Press — Aggressive press high up (high stamina &amp; space risk)</option>
-            <option value="Gegenpressing / Counter-Press">Gegenpressing / Counter-Press — Immediate press after losing ball</option>
-            <option value="Kick and Rush">Kick and Rush — Long balls into space with pace &amp; physicality</option>
-            <option value="Counter-Attack">Counter-Attack — Fast direct breaks; weak in prolonged possession</option>
-            <option value="Possession Play">Possession Play — Short patient build-up; vulnerable to fast counters</option>
-            <option value="Tiki-Taka">Tiki-Taka — Quick short combinations; physically demanding</option>
-          </select>
+        <div class="field">
+          <label for="email-subject">Subject</label>
+          <input type="text" id="email-subject" value="Check out Zavx!" />
         </div>
 
-        <div>
-          <label style="display:block;font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Attacking Pattern</label>
-          <select id="tactic-attack" style="width:100%" onchange="updateTacticSettings()">
-            <option value="Attacking Width">Attacking Width — Stretch flanks; fewer central numbers</option>
-            <option value="Half-Spaces">Half-Spaces — Attack central-wide pockets; compact flanks</option>
-            <option value="Overloads">Overloads — Pack zone for superiority; leaves opposite side open</option>
-            <option value="Getting in Behind">Getting in Behind — Runs past last line; risky if off-target</option>
-          </select>
+        <div class="field">
+          <label for="email-message">Message</label>
+          <textarea id="email-message">Hey! Check out Zavx here: https://zavx-spread.pages.dev/</textarea>
         </div>
 
-        <div>
-          <label style="display:block;font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Defensive Block</label>
-          <select id="tactic-block" style="width:100%" onchange="updateTacticSettings()">
-            <option value="Low Block">Low Block — Deep &amp; compact; invites shots &amp; crosses</option>
-            <option value="Mid-Block">Mid-Block — Balanced middle-third shape &amp; cover</option>
-            <option value="High Block">High Block — High line near box; huge space behind if beaten</option>
-          </select>
-        </div>
-
-        <div>
-          <label style="display:block;font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Defensive Organization</label>
-          <select id="tactic-def" style="width:100%" onchange="updateTacticSettings()">
-            <option value="Offside Trap">Offside Trap — Catches runners off; punished if mistimed</option>
-            <option value="Zonal Marking">Zonal Marking — Protects zones; handoffs can slip in box</option>
-            <option value="Compactness">Compactness — Tight central block; wider flanks exposed</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="grid-3" style="margin-bottom:14px;">
-        <div class="line-box" id="box-attack-line">
-          <div class="line-head">
-            <span>Attacking Line</span>
-            <span class="line-val" id="val-attack-line">65 / 100</span>
-          </div>
-          <input type="range" id="line-attack" min="0" max="100" value="65" oninput="updateTacticSettings()" />
-          <div class="line-hint" id="desc-attack-line">High forward push into final third</div>
-        </div>
-
-        <div class="line-box" id="box-play-line">
-          <div class="line-head">
-            <span>Play / Pressing Line</span>
-            <span class="line-val" id="val-play-line">60 / 100</span>
-          </div>
-          <input type="range" id="line-play" min="0" max="100" value="60" oninput="updateTacticSettings()" />
-          <div class="line-hint" id="desc-play-line">Front-foot engagement above halfway line</div>
-        </div>
-
-        <div class="line-box" id="box-def-line">
-          <div class="line-head">
-            <span>Defensive Line</span>
-            <span class="line-val" id="val-def-line">50 / 100</span>
-          </div>
-          <input type="range" id="line-def" min="0" max="100" value="50" oninput="updateTacticSettings()" />
-          <div class="line-hint" id="desc-def-line">Balanced backline height</div>
-        </div>
-      </div>
-
-      <div class="status-err" id="tactic-risk-warning" style="margin-bottom:10px;color:var(--amber);"></div>
-
-      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">
-        Players have generated <strong>PAC</strong> (Pace), <strong>SHO</strong> (Shooting), <strong>PAS</strong> (Passing), <strong>DRI</strong> (Dribbling), <strong>DEF</strong> (Defending), and <strong>PHY</strong> (Physical) ratings that shape simulation outcomes.
-      </p>
-      <div style="overflow-x:auto">
-        <table id="squad-table"></table>
-      </div>
-    </div>
-  </section>
-
-  <!-- TRANSFERS -->
-  <section id="tab-transfers" class="hidden">
-    <div class="card">
-      <h2>
-        <span>Global Transfer Market (Generated Players)</span>
-        <span id="transfer-status-msg" style="font-size:0.82rem;color:var(--green)">Transfer Window Open</span>
-      </h2>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-        <input type="text" id="market-search" placeholder="Search player or club..." oninput="renderMarket()" />
-        <select id="market-pos" onchange="renderMarket()">
-          <option value="ALL">All Positions</option>
-          <option value="GK">GK</option>
-          <option value="DEF">DEF</option>
-          <option value="MID">MID</option>
-          <option value="FWD">FWD</option>
-        </select>
-        <select id="market-tier" onchange="renderMarket()">
-          <option value="ALL">All Ratings</option>
-          <option value="ELITE">World Class (85–91 OVR)</option>
-          <option value="STARTER">PL Starters (78–84 OVR)</option>
-          <option value="GEM">Budget &amp; Gems (70–77 OVR)</option>
-        </select>
-      </div>
-      <div style="overflow-x:auto">
-        <table id="market-table"></table>
-      </div>
-    </div>
-  </section>
-
-  <!-- YOUTH ACADEMY -->
-  <section id="tab-academy" class="hidden">
-    <div class="card">
-      <h2>
-        <span>Global Youth Scouting Missions (Max 3 Active Countries)</span>
-        <span id="scout-slot-count" style="font-size:0.82rem;color:var(--accent-2)">0 / 3 Missions Active</span>
-      </h2>
-      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">
-        Send scouts to <strong>United States, Brazil, Argentina, Spain, Portugal, France, England, Italy, Germany,</strong> or <strong>Uruguay</strong> (max 3 unique countries at a time). Potential odds per prospect: 20% 83+, 10% 88+, 7% 90+, 5% 93+, 3% 95+.
-      </p>
-
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;">
-        <select id="scout-country-select"></select>
-        <select id="scout-tier-select">
-          <option value="3.5">Standard Network (£3.5M • 2 Prospects)</option>
-          <option value="8.0">Elite Network (£8.0M • 3 Prospects • +OVR)</option>
-          <option value="15.0">World-Class Network (£15.0M • 4 Prospects • ++OVR)</option>
-        </select>
-        <button class="btn" id="btn-send-scout" onclick="sendScoutMission()">Send Scout Mission</button>
-      </div>
-      <div class="status-err" id="scout-error" style="margin-bottom:10px;"></div>
-
-      <div class="grid-3" id="scout-missions-grid"></div>
-    </div>
-
-    <div class="card">
-      <h2>
-        <span>Zavx United Youth Academy (Ages 16–18 Only)</span>
-        <span id="academy-count-badge" style="font-size:0.82rem;color:var(--green)">0 Academy Players</span>
-      </h2>
-      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">
-        Promote academy prospects to the Zavx United First Team anytime. The Youth Academy only holds players aged <strong>16–18</strong>—any prospect who turns <strong>19+</strong> at the end of a season without being promoted is automatically released and deleted.
-      </p>
-      <div style="overflow-x:auto">
-        <table id="academy-table"></table>
-      </div>
-    </div>
-  </section>
-
-  <!-- RIVALRIES & RELATIONSHIPS -->
-  <section id="tab-relationships" class="hidden">
-    <div class="card">
-      <h2>
-        <span>Club Relationships — Rivalries, Derbies &amp; Abroad Hatred</span>
-        <span style="font-size:0.78rem;color:var(--muted)">Negative score = Hostility • Positive = Respect</span>
-      </h2>
-      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">
-        Derbies, domestic rivalries, and continental ("Abroad Hatred") grudges intensify fixtures and shift relationships after every result.
-      </p>
-      <div style="overflow-x:auto">
-        <table id="relationships-table"></table>
-      </div>
-    </div>
-  </section>
-
-  <!-- TABLES -->
-  <section id="tab-tables" class="hidden">
-    <div class="card">
-      <h2>
-        <span id="full-table-title">Premier League Standings</span>
-        <select id="league-view-select" onchange="renderFullTable()">
-          <option value="PL">Premier League (20 Clubs)</option>
-          <option value="CH">EFL Championship (24 Clubs)</option>
-        </select>
-      </h2>
-      <div style="overflow-x:auto">
-        <table id="full-table"></table>
-      </div>
-      <div class="legend" id="table-legend"></div>
-    </div>
-  </section>
-
-  <!-- UEFA -->
-  <section id="tab-uefa" class="hidden">
-    <div class="card">
-      <h2>UEFA European Competitions (Champions League • Europa League • Conference League)</h2>
-      <p style="font-size:0.83rem;color:var(--muted);margin-bottom:14px;">
-        Finish 1st–4th in the Premier League for Champions League, 5th–6th for Europa League, or 7th for Conference League. European runs award £12M–£45M in prize money!
-      </p>
-      <div id="uefa-content"></div>
-    </div>
-  </section>
-
-  <!-- HISTORY -->
-  <section id="tab-history" class="hidden">
-    <div class="card">
-      <h2>Zavx United Career History &amp; Trophy Cabinet</h2>
-      <div id="trophy-cabinet" style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px;"></div>
-      <table id="history-table"></table>
-    </div>
-  </section>
-
-  <!-- SPREAD VIA EMAIL -->
-  <section id="tab-spread" class="hidden">
-    <div class="card">
-      <h2>Spread Zavx United via Email</h2>
-      <p style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;">
-        Share the Zavx spread page directly by email: <strong>https://zavx-spread.pages.dev/</strong>
-      </p>
-      <div style="display:flex;flex-direction:column;gap:10px;max-width:680px;">
-        <div>
-          <label style="display:block;font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Recipient Email (Optional)</label>
-          <input type="email" id="spread-email-to" placeholder="friend@example.com" style="width:100%" />
-        </div>
-        <div>
-          <label style="display:block;font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Subject</label>
-          <input type="text" id="spread-email-subject" value="Check out Zavx United FC!" style="width:100%" />
-        </div>
-        <div>
-          <label style="display:block;font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Email Message</label>
-          <textarea id="spread-email-body">Hey! Check out Zavx United FC here: https://zavx-spread.pages.dev/</textarea>
-        </div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <button type="button" class="btn btn-green" onclick="openSpreadMailClient()">Open in Email App</button>
-          <button type="button" class="btn btn-secondary" onclick="copySpreadLink()">Copy Link &amp; Message</button>
+          <button type="button" class="btn btn-green" onclick="sendViaEmail()">Send via Email App</button>
+          <button type="button" class="btn btn-secondary" onclick="copyShareLink()">Copy Link &amp; Message</button>
         </div>
+
         <div class="status-ok" id="spread-status"></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PASSWORD-PROTECTED SUGGESTION BOX -->
-  <section id="tab-suggestions" class="hidden">
-    <div class="card" id="suggestion-lock-box">
-      <h2>Suggestion Box</h2>
-      <p style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;">
-        Enter the password to unlock the Suggestion Box.
-      </p>
-      <form onsubmit="unlockSuggestions(event)" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-        <input type="password" id="suggestion-password" required placeholder="Enter password" />
-        <button type="submit" class="btn">Unlock Suggestion Box</button>
-      </form>
-      <div class="status-err" id="suggestion-error"></div>
-    </div>
+    <!-- SUGGESTION BOX TAB (PASSWORD: Zizou1) -->
+    <section id="tab-suggestions" class="hidden">
+      <div class="card" id="suggestion-lock-card">
+        <h2>Suggestion Box</h2>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:14px;">
+          Enter the password to unlock the Suggestion Box.
+        </p>
 
-    <div class="card hidden" id="suggestion-panel-box">
-      <h2>
-        <span>Suggestion Box</span>
-        <button class="btn btn-secondary btn-sm" onclick="lockSuggestions()">Lock</button>
-      </h2>
-      <p style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;">
-        Log ideas for tactics, transfers, youth academy, rivalries, or themes.
-      </p>
-      <form onsubmit="submitSuggestion(event)" style="display:flex;flex-direction:column;gap:10px;max-width:680px;margin-bottom:14px;">
-        <input type="text" id="suggestion-author" placeholder="Your Name (optional)" />
-        <textarea id="suggestion-text" required placeholder="Write your suggestion..."></textarea>
-        <div>
-          <button type="submit" class="btn">Save Suggestion</button>
-        </div>
-      </form>
-      <div class="status-ok" id="suggestion-status" style="margin-bottom:10px;"></div>
-      <div class="match-feed" id="suggestions-list"></div>
-    </div>
-  </section>
+        <form onsubmit="unlockSuggestionBox(event)" style="display:flex;flex-wrap:wrap;gap:10px;max-width:440px;">
+          <input type="password" id="suggestion-password" required placeholder="Enter password" style="flex:1;min-width:180px;" />
+          <button type="submit" class="btn">Unlock</button>
+        </form>
 
-  <!-- PASSWORD-PROTECTED BOOSTER -->
-  <section id="tab-booster" class="hidden">
-    <div class="card" id="booster-lock-box">
-      <h2>⚡ Ultimate Booster</h2>
-      <p style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;">
-        Enter the booster password to unlock 90-rated 18-year-old wonderkids and custom squad additions.
-      </p>
-      <form onsubmit="unlockBooster(event)" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-        <input type="password" id="booster-password" required placeholder="Enter password" />
-        <button type="submit" class="btn btn-gold">Unlock Booster</button>
-      </form>
-      <div class="status-err" id="booster-error"></div>
-    </div>
-
-    <div class="card hidden" id="booster-panel-box">
-      <h2>
-        <span>⚡ Ultimate Booster — Exclusive 90-OVR 18y/o Wonderkids &amp; Custom Players</span>
-        <button class="btn btn-secondary btn-sm" onclick="lockBooster()">Lock Booster</button>
-      </h2>
-      <p style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;">
-        Only unlocked booster sessions can spawn and sign 90-rated 18-year-old wonderkids or add custom players to Zavx United.
-      </p>
-      <form onsubmit="addCustomPlayerToZavx(event)" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-        <input type="text" id="custom-p-name" required placeholder="Player Name" />
-        <select id="custom-p-pos">
-          <option value="GK">GK</option>
-          <option value="DEF">DEF</option>
-          <option value="MID">MID</option>
-          <option value="FWD" selected>FWD</option>
-        </select>
-        <input type="number" id="custom-p-age" min="16" max="36" value="18" style="width:85px;" title="Age" />
-        <input type="number" id="custom-p-ovr" min="60" max="99" value="90" style="width:90px;" title="Rating" />
-        <button type="submit" class="btn">Add to Squad</button>
-        <button type="button" class="btn btn-gold" onclick="spawnWonderkidToZavx()">Spawn 90-OVR 18y/o Wonderkid</button>
-      </form>
-      <div class="status-ok" id="booster-status"></div>
-    </div>
-  </section>
-</main>
-
-<!-- KEYBIND CUSTOMIZATION MODAL -->
-<div id="keybind-modal" class="modal-backdrop hidden">
-  <div class="modal-card">
-    <h2>
-      <span>Customizable Controls (Tiered Accessibility)</span>
-      <div style="display:flex;gap:8px;">
-        <button class="btn btn-secondary btn-sm" onclick="resetKeybinds()">Reset Defaults</button>
-        <button class="btn btn-danger btn-sm" onclick="closeKeybindModal()">Close</button>
+        <div class="status-err" id="suggestion-error"></div>
       </div>
-    </h2>
-    <p style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;">
-      Click any key button and press a new key to rebind. Tier 1 defaults use fast-reach keys (<code>Q, E, I, O, P, K, L, 1, 2</code>), Tier 2 uses <code>Z, X, N, M</code>, and Tier 3 uses <code>T, G, B, Y, H, F, V</code>.
-    </p>
-    <div id="keybind-status" class="status-ok" style="margin-bottom:8px;"></div>
-    <div class="bind-grid" id="keybind-list"></div>
-  </div>
-</div>
 
-<script>
-const FIRST_NAMES = ["Jude","Marcus","Bukayo","Cole","Declan","Phil","Kylian","Erling","Lamine","Pedri","Gavi","Bruno","Kevin","William","Virgil","Trent","Alisson","Rodri","Bernardo","Ruben","Gabriel","Martin","Kai","Alexander","Anthony","Jarrod","Ollie","Morgan","Eberechi","Dominic","Levi","Malo","Reece","Enzo","Moises","Nicolas","Micky","Destiny","Pedro","Dejan","James","Kobbie","Alejandro","Rasmus","Leny","Matthijs","Lisandro","Andre","Diogo","Luke","Mason","Harvey","Curtis","Darwin","Luis","Cody","Alexis","Ryan","Ibrahima","Joe","Conor","Adam","Callum","Lewis","Tino","Sandro","Sven","Nick","Dan","Fabian","Kieran","Miguel","Jacob","Emiliano","Pau","Ezri","Lucas","John","Youri","Amadou","Leon","Jhon","Matheus","Joao","Nelson","Rayan","Mario","Craig","Tommy","Liam","Noah","Leo","Mateo","Hugo","Arthur","Theo","Sacha","Khephren","Warren","Bradley","Desire","Lenny","Fermin","Marc","Ferran","Dani","Unai","Mikel","Nico","Alex","Oihan","Yeremy","Takefusa","Braim","Arda","Kenan","Hakan","Nicolo","Alessandro","Federico","Lautaro","Rafael","Mike","Tijjani","Christian","Weston","Timothy","Giovanni","Florian","Jamal","Joshua","Leroy","Serge","Jonathan","Antonio","David","Rodrygo","Vinicius","Endrick","Eduardo","Aurelien","Fede","Brahim","Fran","Jules","Ronald","Inigo"];
-const LAST_NAMES = ["Vance","Sterling","Kante","Bellingham","Saka","Palmer","Rice","Foden","Mbappe","Haaland","Yamal","Gonzalez","Fernandes","De Bruyne","Saliba","Van Dijk","Arnold","Becker","Hernandez","Silva","Dias","Magalhaes","Odegaard","Havertz","Isak","Gordon","Bowen","Watkins","Rogers","Eze","Solanke","Colwill","Gusto","James","Caicedo","Jackson","Van de Ven","Udogie","Porro","Kulusevski","Maddison","Mainoo","Garnacho","Hojlund","Yoro","De Ligt","Martinez","Onana","Dalot","Shaw","Mount","Elliott","Jones","Nunez","Diaz","Gakpo","Mac Allister","Gravenberch","Konate","Gomez","Gallagher","Wharton","Wilson","Hall","Livramento","Tonali","Botman","Pope","Burn","Schar","Trippier","Almiron","Murphy","Torres","Konsa","Digne","McGinn","Tielemans","Bailey","Duran","Cunha","Pedro","Semedo","Ait-Nouri","Lemina","Dawson","Doyle","Delap","Hutchinson","Clarke","Greaves","Davis","Morsy","Phillips","Szmodics","Muric","Vardy","Winks","Fatawu","Ndidi","Justin","Faes","Hermansen","Mavididi","Buonanotte","Aina","Wood","Gibbs-White","Hudson-Odoi","Murillo","Milenkovic","Sels","Elanga","Anderson","Yates","Kluivert","Semenyo","Kerkez","Zabarnyi","Senesi","Cook","Christie","Tavernier","Neto","Mbeumo","Wissa","Schade","Damsgaard","Norgaard","Collins","Pinnock","Flekken","Janelt","Ajer","Mitoma","Welbeck","Baleba","Estupinan","Dunk","Verbruggen","Minteh","Rutter","Enciso","Iwobi","Smith Rowe","Muniz","Jimenez","Robinson","Andersen","Bassey","Leno","Pereira","Lukic","Pickford","Branthwaite","Tarkowski","Mykolenko","Calvert-Lewin","Ndiaye","McNeil","Gueye","Garner","Doucoure","Summerville","Gnonto","Ampadu","Struijk","Meslier","Aaronson","Piroe","Tanaka","Bogle","Hamer","O'Hare","Arblaster","Souza","Ahmedhodzic","Cooper","Burrows","Campbell","Sargent","Sainz","Duffy","Gunn","McLean","Stacey","Cordoba"];
-
-const SCOUT_COUNTRIES = [
-  "United States", "Brazil", "Argentina", "Spain", "Portugal",
-  "France", "England", "Italy", "Germany", "Uruguay"
-];
-
-const PL_CLUB_DEFS = [
-  { id: "mci", name: "Manchester City", short: "MCI", base: 87 },
-  { id: "mun", name: "Manchester United", short: "MUN", base: 86 },
-  { id: "liv", name: "Liverpool", short: "LIV", base: 85 },
-  { id: "ars", name: "Arsenal", short: "ARS", base: 85 },
-  { id: "che", name: "Chelsea", short: "CHE", base: 84 },
-  { id: "tot", name: "Tottenham Hotspur", short: "TOT", base: 82 },
-  { id: "avl", name: "Aston Villa", short: "AVL", base: 80 },
-  { id: "new", name: "Newcastle United", short: "NEW", base: 80 },
-  { id: "eve", name: "Everton", short: "EVE", base: 78 },
-  { id: "bha", name: "Brighton & Hove Albion", short: "BHA", base: 78 },
-  { id: "nfo", name: "Nottingham Forest", short: "NFO", base: 77 },
-  { id: "lee", name: "Leeds United", short: "LEE", base: 77 },
-  { id: "cry", name: "Crystal Palace", short: "CRY", base: 77 },
-  { id: "ful", name: "Fulham", short: "FUL", base: 76 },
-  { id: "bre", name: "Brentford", short: "BRE", base: 76 },
-  { id: "bou", name: "AFC Bournemouth", short: "BOU", base: 76 },
-  { id: "ips", name: "Ipswich Town", short: "IPS", base: 75 },
-  { id: "cov", name: "Coventry City", short: "COV", base: 74 },
-  { id: "hul", name: "Hull City", short: "HUL", base: 74 },
-  { id: "zvx", name: "Zavx United", short: "ZVX", base: 74, isUser: true }
-];
-
-const CH_CLUB_DEFS = [
-  { id: "whu", name: "West Ham United", short: "WHU", base: 77 },
-  { id: "wol", name: "Wolverhampton", short: "WOL", base: 76 },
-  { id: "sou", name: "Southampton", short: "SOU", base: 75 },
-  { id: "bur", name: "Burnley", short: "BUR", base: 75 },
-  { id: "shu", name: "Sheffield United", short: "SHU", base: 74 },
-  { id: "wba", name: "West Bromwich Albion", short: "WBA", base: 74 },
-  { id: "nor", name: "Norwich City", short: "NOR", base: 73 },
-  { id: "mid", name: "Middlesbrough", short: "MID", base: 73 },
-  { id: "wat", name: "Watford", short: "WAT", base: 73 },
-  { id: "stk", name: "Stoke City", short: "STK", base: 72 },
-  { id: "swa", name: "Swansea City", short: "SWA", base: 72 },
-  { id: "car", name: "Cardiff City", short: "CAR", base: 72 },
-  { id: "bla", name: "Blackburn Rovers", short: "BLA", base: 72 },
-  { id: "der", name: "Derby County", short: "DER", base: 71 },
-  { id: "bir", name: "Birmingham City", short: "BIR", base: 71 },
-  { id: "bri", name: "Bristol City", short: "BRI", base: 71 },
-  { id: "pne", name: "Preston North End", short: "PNE", base: 71 },
-  { id: "mil", name: "Millwall", short: "MIL", base: 71 },
-  { id: "qpr", name: "Queens Park Rangers", short: "QPR", base: 70 },
-  { id: "por", name: "Portsmouth", short: "POR", base: 70 },
-  { id: "bol", name: "Bolton Wanderers", short: "BOL", base: 70 },
-  { id: "cha", name: "Charlton Athletic", short: "CHA", base: 69 },
-  { id: "wrx", name: "Wrexham", short: "WRX", base: 69 },
-  { id: "lin", name: "Lincoln City", short: "LIN", base: 68 }
-];
-
-const EURO_GIANTS = [
-  { name: "Real Madrid", ovr: 89 }, { name: "FC Barcelona", ovr: 88 }, { name: "Bayern Munich", ovr: 88 },
-  { name: "Paris Saint-Germain", ovr: 87 }, { name: "Inter Milan", ovr: 87 }, { name: "Borussia Dortmund", ovr: 85 },
-  { name: "Atlético Madrid", ovr: 85 }, { name: "Napoli", ovr: 84 }, { name: "RB Leipzig", ovr: 83 },
-  { name: "FC Porto", ovr: 82 }, { name: "Sporting CP", ovr: 82 }, { name: "PSV Eindhoven", ovr: 81 },
-  { name: "AS Roma", ovr: 82 }, { name: "Villarreal", ovr: 81 }, { name: "Feyenoord", ovr: 80 },
-  { name: "Galatasaray", ovr: 80 }, { name: "Real Betis", ovr: 79 }, { name: "LOSC Lille", ovr: 80 }
-];
-
-const DEFAULT_KEYBINDS = {
-  sprint: "KeyQ",
-  switchOrRun: "KeyE",
-  crossOrSlide: "KeyI",
-  shoot: "KeyO",
-  skillMove: "KeyP",
-  throughOrClear: "KeyK",
-  passOrTackle: "KeyL",
-  mentalityDown: "Digit1",
-  mentalityUp: "Digit2",
-  shieldOrJockey: "KeyZ",
-  secondPressOrOneTwo: "KeyX",
-  gkRush: "KeyN",
-  finesseModifier: "KeyM",
-  offsideTrap: "KeyT",
-  teamPress: "KeyG",
-  shiftAttack: "KeyB",
-  resetLines: "KeyY",
-  quickSubs: "KeyH",
-  pause: "KeyF",
-  toggleOverlay: "KeyV"
-};
-
-const KEYBIND_LABELS = {
-  sprint: "Sprint (T1)",
-  switchOrRun: "Switch Player / Run (T1)",
-  crossOrSlide: "Cross-Lob / Slide (T1)",
-  shoot: "Shoot / Clear (T1)",
-  skillMove: "Skill Move (T1)",
-  throughOrClear: "Through Ball / Press (T1)",
-  passOrTackle: "Pass / Stand Tackle (T1)",
-  mentalityDown: "Lower Lines -5 (T1)",
-  mentalityUp: "Raise Lines +5 (T1)",
-  shieldOrJockey: "Close Control / Jockey (T2)",
-  secondPressOrOneTwo: "2nd Press / One-Two (T2)",
-  gkRush: "Rush Goalkeeper (T2)",
-  finesseModifier: "Finesse Shot Hold (T2)",
-  offsideTrap: "Offside Trap (T3)",
-  teamPress: "Team Press Burst (T3)",
-  shiftAttack: "Cycle Attack Focus (T3)",
-  resetLines: "Reset Lines 50/50/50 (T3)",
-  quickSubs: "Quick Sub / Boost (T3)",
-  pause: "Pause Match (T3)",
-  toggleOverlay: "Toggle Tactical Radar (T3)"
-};
-
-const SPREAD_URL = "https://zavx-spread.pages.dev/";
-const ACCESS_PASS = "Zizou1";
-const SAVE_KEY = "zavx_fc_manager_v7";
-
-let state = null;
-let boosterUnlocked = false;
-let suggestionsUnlocked = false;
-let listeningAction = null;
-
-function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
-function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
-function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
-function clampLine(val, fallback) {
-  const n = Number(val);
-  if (Number.isNaN(n)) return fallback;
-  return clamp(Math.round(n), 0, 100);
-}
-
-function formatCode(code) {
-  if (!code) return "?";
-  if (code.startsWith("Key")) return code.slice(3);
-  if (code.startsWith("Digit")) return code.slice(5);
-  return code;
-}
-
-function applyTheme(theme) {
-  const isNavy = theme === "navy";
-  document.body.classList.toggle("theme-navy", isNavy);
-  const btn = document.getElementById("btn-theme-toggle");
-  if (btn) btn.textContent = isNavy ? "Theme: Blue/Navy" : "Theme: Purple";
-}
-
-function toggleTheme() {
-  const current = state.theme === "navy" ? "navy" : "purple";
-  state.theme = current === "navy" ? "purple" : "navy";
-  applyTheme(state.theme);
-  saveState();
-}
-
-function generateCoreStats(ovr, pos) {
-  const offsets = {
-    GK:  { pac: -14, sho: -22, pas: -6,  dri: -10, def: 12,  phy: 6  },
-    DEF: { pac: -2,  sho: -14, pas: -4,  dri: -5,  def: 8,   phy: 7  },
-    MID: { pac: -1,  sho: -2,  pas: 6,   dri: 4,   def: -2,  phy: -2 },
-    FWD: { pac: 6,   sho: 7,   pas: -4,  dri: 5,   def: -18, phy: 1  }
-  }[pos] || { pac: 0, sho: 0, pas: 0, dri: 0, def: 0, phy: 0 };
-
-  return {
-    pac: clamp(ovr + offsets.pac + rand(-4, 4), 40, 99),
-    sho: clamp(ovr + offsets.sho + rand(-4, 4), 35, 99),
-    pas: clamp(ovr + offsets.pas + rand(-4, 4), 45, 99),
-    dri: clamp(ovr + offsets.dri + rand(-4, 4), 45, 99),
-    def: clamp(ovr + offsets.def + rand(-4, 4), 30, 99),
-    phy: clamp(ovr + offsets.phy + rand(-4, 4), 40, 99)
-  };
-}
-
-function ensurePlayerStats(p) {
-  if (!p.stats) p.stats = generateCoreStats(p.ovr, p.pos);
-  return p.stats;
-}
-
-function calcValue(ovr, pot, age) {
-  const ratingBase = Math.pow(Math.max(1, ovr - 62), 2.15) * 0.14;
-  const potBonus = Math.max(0, pot - ovr) * (age <= 23 ? 1.45 : 0.55);
-  const ageMult = age <= 21 ? 1.32 : age <= 25 ? 1.18 : age <= 29 ? 1.0 : age <= 32 ? 0.68 : 0.42;
-  return Math.max(0.8, Math.round((ratingBase + potBonus) * ageMult * 10) / 10);
-}
-
-function genPlayer(baseOvr, pos, clubId, forceStar = false) {
-  const name = `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)}`;
-  const age = forceStar ? rand(18, 25) : rand(18, 33);
-  const spread = forceStar ? rand(2, 4) : rand(-3, 3);
-  const maxAllowedOvr = boosterUnlocked ? 91 : 88;
-  const ovr = Math.min(maxAllowedOvr, Math.max(64, baseOvr + spread));
-  const potRoom = age <= 21 ? rand(4, 11) : age <= 25 ? rand(1, 5) : 0;
-  const pot = Math.min(95, ovr + potRoom);
-  return {
-    id: "p_" + Math.random().toString(36).slice(2, 9),
-    name, pos, age, ovr, pot,
-    stats: generateCoreStats(ovr, pos),
-    clubId, goals: 0, assists: 0, apps: 0,
-    value: calcValue(ovr, pot, age)
-  };
-}
-
-function createRetiredRegen(retiredPlayer, targetClubId, foreignClubName) {
-  const age = rand(16, 18);
-  const inheritedPot = Math.min(96, Math.max(70, retiredPlayer.pot || retiredPlayer.ovr || 78));
-  const ovr = Math.min(82, Math.max(62, inheritedPot - rand(12, 20)));
-  return {
-    id: "p_" + Math.random().toString(36).slice(2, 9),
-    name: `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)}`,
-    pos: retiredPlayer.pos, age, ovr, pot: inheritedPot,
-    stats: generateCoreStats(ovr, retiredPlayer.pos),
-    clubId: targetClubId, foreignClub: foreignClubName,
-    goals: 0, assists: 0, apps: 0,
-    value: calcValue(ovr, inheritedPot, age)
-  };
-}
-
-function rollAcademyPotential() {
-  const r = Math.random();
-  if (r < 0.03) return rand(95, 98);
-  if (r < 0.08) return rand(93, 94);
-  if (r < 0.15) return rand(90, 92);
-  if (r < 0.25) return rand(88, 89);
-  if (r < 0.45) return rand(83, 87);
-  return rand(72, 82);
-}
-
-function generateScoutProspect(country, spendCost) {
-  const age = rand(16, 18);
-  const pot = rollAcademyPotential();
-  const tierBonus = spendCost >= 15 ? 4 : spendCost >= 8 ? 2 : 0;
-  const ovr = Math.min(79, Math.max(58, rand(59, 68) + tierBonus + Math.floor((pot - 80) * 0.25)));
-  const pos = pick(["GK", "DEF", "MID", "FWD"]);
-  return {
-    id: "ap_" + Math.random().toString(36).slice(2, 9),
-    name: `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)}`,
-    country, pos, age, ovr, pot,
-    stats: generateCoreStats(ovr, pos),
-    goals: 0, assists: 0, apps: 0,
-    value: calcValue(ovr, pot, age)
-  };
-}
-
-function generateClubSquad(club) {
-  const positions = ["GK","GK","DEF","DEF","DEF","DEF","DEF","MID","MID","MID","MID","MID","FWD","FWD","FWD","FWD"];
-  const squad = positions.map((pos, idx) => genPlayer(club.base, pos, club.id, idx === 12 && club.base >= 84));
-  if (club.base >= 85) {
-    squad[12].ovr = rand(86, 88);
-    squad[12].pot = Math.max(squad[12].pot, squad[12].ovr + 1);
-    squad[12].stats = generateCoreStats(squad[12].ovr, squad[12].pos);
-    squad[12].value = calcValue(squad[12].ovr, squad[12].pot, squad[12].age);
-  }
-  return squad;
-}
-
-function initClubRelationships(clubs) {
-  const initialRivalries = {
-    mun: { score: -85, label: "Rival" },
-    liv: { score: -80, label: "Rival" },
-    mci: { score: -75, label: "Derby" },
-    ars: { score: -65, label: "Rival" },
-    che: { score: -60, label: "Rival" },
-    tot: { score: -55, label: "Derby" },
-    lee: { score: -70, label: "Rival" },
-    whu: { score: -50, label: "Derby" }
-  };
-  const rels = {};
-  Object.keys(clubs).forEach(id => {
-    if (id === "zvx") return;
-    if (initialRivalries[id]) rels[id] = { ...initialRivalries[id] };
-    else rels[id] = { score: rand(-22, 12), label: "Neutral" };
-  });
-  EURO_GIANTS.forEach(g => {
-    rels["euro_" + g.name] = { name: g.name, score: rand(-75, -35), label: "Abroad Hatred" };
-  });
-  return rels;
-}
-
-function getRelationship(targetKey, foreignName = null) {
-  if (!state.relationships) state.relationships = initClubRelationships(state.clubs);
-  const key = foreignName ? "euro_" + foreignName : targetKey;
-  if (!state.relationships[key]) {
-    state.relationships[key] = {
-      name: foreignName || state.clubs[key]?.name || key,
-      score: foreignName ? -55 : 0,
-      label: foreignName ? "Abroad Hatred" : "Neutral"
-    };
-  }
-  return state.relationships[key];
-}
-
-function adjustRelationship(targetKey, delta, foreignName = null) {
-  const rel = getRelationship(targetKey, foreignName);
-  rel.score = clamp(rel.score + delta, -100, 100);
-  if (foreignName) {
-    rel.label = rel.score <= -40 ? "Abroad Hatred" : rel.score >= 25 ? "Respect" : "Neutral";
-  } else if (rel.score <= -75 && (rel.label === "Derby" || ["mci","tot","whu"].includes(targetKey))) {
-    rel.label = "Derby";
-  } else if (rel.score <= -50) {
-    rel.label = "Rival";
-  } else if (rel.score >= 25) {
-    rel.label = "Respect";
-  } else {
-    rel.label = "Neutral";
-  }
-}
-
-function buildRoundRobin(teamIds) {
-  const teams = [...teamIds];
-  if (teams.length % 2 !== 0) teams.push("BYE");
-  const n = teams.length;
-  const half = n / 2;
-  const firstHalf = [];
-  const secondHalf = [];
-
-  for (let round = 0; round < n - 1; round++) {
-    const matches = [];
-    const reverseMatches = [];
-    for (let i = 0; i < half; i++) {
-      const home = teams[i];
-      const away = teams[n - 1 - i];
-      if (home !== "BYE" && away !== "BYE") {
-        if (round % 2 === 0) {
-          matches.push({ home, away, played: false, hg: null, ag: null });
-          reverseMatches.push({ home: away, away: home, played: false, hg: null, ag: null });
-        } else {
-          matches.push({ home: away, away: home, played: false, hg: null, ag: null });
-          reverseMatches.push({ home, away, played: false, hg: null, ag: null });
-        }
-      }
-    }
-    firstHalf.push(matches);
-    secondHalf.push(reverseMatches);
-    teams.splice(1, 0, teams.pop());
-  }
-  return [...firstHalf, ...secondHalf];
-}
-
-function initNewCareer() {
-  const clubs = {};
-  const players = [];
-
-  [...PL_CLUB_DEFS, ...CH_CLUB_DEFS].forEach(def => {
-    const league = PL_CLUB_DEFS.some(p => p.id === def.id) ? "PL" : "CH";
-    clubs[def.id] = {
-      id: def.id, name: def.name, short: def.short, base: def.base, league, isUser: !!def.isUser
-    };
-    players.push(...generateClubSquad(def));
-  });
-
-  for (let i = 0; i < 28; i++) {
-    const pos = pick(["GK","DEF","MID","FWD","FWD"]);
-    const p = genPlayer(rand(79, 86), pos, "FOREIGN", true);
-    p.foreignClub = pick(EURO_GIANTS).name;
-    players.push(p);
-  }
-
-  state = {
-    season: 1,
-    yearLabel: "2026/27",
-    week: 1,
-    budget: 65.0,
-    theme: "purple",
-    suggestions: [],
-    tacticConfig: {
-      style: "Gegenpressing / Counter-Press",
-      attack: "Half-Spaces",
-      block: "Mid-Block",
-      def: "Compactness",
-      attackLine: 65,
-      playLine: 60,
-      defLine: 50
-    },
-    keybinds: { ...DEFAULT_KEYBINDS },
-    relationships: initClubRelationships(clubs),
-    clubs,
-    players,
-    scoutMissions: [],
-    academyPlayers: [],
-    plFixtures: buildRoundRobin(PL_CLUB_DEFS.map(c => c.id)),
-    chFixtures: buildRoundRobin(CH_CLUB_DEFS.map(c => c.id)),
-    plTable: createEmptyTable(PL_CLUB_DEFS.map(c => c.id)),
-    chTable: createEmptyTable(CH_CLUB_DEFS.map(c => c.id)),
-    uefa: { comp: null, stage: "Not Qualified", matches: [], eliminated: false, won: false },
-    resultsLog: [],
-    newsLog: ["Welcome to Zavx United! Newly promoted into the Premier League replacing Sunderland. Survive the drop and build a dynasty."],
-    history: [],
-    trophies: []
-  };
-  applyTheme(state.theme);
-  saveState();
-  renderAll();
-}
-
-function createEmptyTable(ids) {
-  const tbl = {};
-  ids.forEach(id => { tbl[id] = { id, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 }; });
-  return tbl;
-}
-
-function saveState() { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }
-
-function loadState() {
-  const raw = localStorage.getItem(SAVE_KEY);
-  if (raw) {
-    try {
-      state = JSON.parse(raw);
-      if (!Array.isArray(state.scoutMissions)) state.scoutMissions = [];
-      if (!Array.isArray(state.academyPlayers)) state.academyPlayers = [];
-      if (!Array.isArray(state.suggestions)) state.suggestions = [];
-      if (!state.theme) state.theme = "purple";
-      if (!state.keybinds) state.keybinds = { ...DEFAULT_KEYBINDS };
-      if (!state.relationships) state.relationships = initClubRelationships(state.clubs || {});
-      state.players.forEach(ensurePlayerStats);
-      applyTheme(state.theme);
-      return true;
-    } catch (e) {}
-  }
-  return false;
-}
-
-function resetCareer() {
-  if (confirm("Start a brand-new Zavx United career? Current save will be overwritten.")) {
-    localStorage.removeItem(SAVE_KEY);
-    initNewCareer();
-  }
-}
-
-function getClubSquad(clubId) {
-  return state.players.filter(p => p.clubId === clubId).sort((a, b) => b.ovr - a.ovr);
-}
-
-function getStartingXI(clubId) {
-  const squad = getClubSquad(clubId);
-  const gks = squad.filter(p => p.pos === "GK").slice(0, 1);
-  const defs = squad.filter(p => p.pos === "DEF").slice(0, 4);
-  const mids = squad.filter(p => p.pos === "MID").slice(0, 3);
-  const fwds = squad.filter(p => p.pos === "FWD").slice(0, 3);
-  const xi = [...gks, ...defs, ...mids, ...fwds];
-  if (xi.length < 11) {
-    const used = new Set(xi.map(p => p.id));
-    for (const p of squad) {
-      if (!used.has(p.id)) xi.push(p);
-      if (xi.length === 11) break;
-    }
-  }
-  return xi;
-}
-
-function getTeamRating(clubId) {
-  const xi = getStartingXI(clubId);
-  if (!xi.length) return state.clubs[clubId]?.base || 72;
-  return Math.round(xi.reduce((acc, p) => acc + p.ovr, 0) / xi.length);
-}
-
-function getTeamCoreAvg(clubId) {
-  const xi = getStartingXI(clubId);
-  if (!xi.length) return { pac: 72, sho: 72, pas: 72, dri: 72, def: 72, phy: 72 };
-  const totals = { pac: 0, sho: 0, pas: 0, dri: 0, def: 0, phy: 0 };
-  xi.forEach(p => {
-    const s = ensurePlayerStats(p);
-    totals.pac += s.pac; totals.sho += s.sho; totals.pas += s.pas;
-    totals.dri += s.dri; totals.def += s.def; totals.phy += s.phy;
-  });
-  const n = xi.length;
-  return {
-    pac: totals.pac / n, sho: totals.sho / n, pas: totals.pas / n,
-    dri: totals.dri / n, def: totals.def / n, phy: totals.phy / n
-  };
-}
-
-function isWindowOpen() {
-  const userLeague = state.clubs["zvx"].league;
-  const maxWeeks = userLeague === "PL" ? 38 : 46;
-  return state.week <= 4 || (state.week >= 19 && state.week <= 22) || state.week > maxWeeks;
-}
-
-function poissonGoals(lambda) {
-  const L = Math.exp(-Math.max(0.15, lambda));
-  let k = 0, p = 1;
-  do { k++; p *= Math.random(); } while (p > L && k < 9);
-  return k - 1;
-}
-
-function getTacticConfig() {
-  if (!state.tacticConfig) {
-    state.tacticConfig = {
-      style: "Gegenpressing / Counter-Press",
-      attack: "Half-Spaces",
-      block: "Mid-Block",
-      def: "Compactness",
-      attackLine: 65,
-      playLine: 60,
-      defLine: 50
-    };
-  }
-  state.tacticConfig.attackLine = clampLine(state.tacticConfig.attackLine, 65);
-  state.tacticConfig.playLine = clampLine(state.tacticConfig.playLine, 60);
-  state.tacticConfig.defLine = clampLine(state.tacticConfig.defLine, 50);
-  return state.tacticConfig;
-}
-
-function getLineRiskSummary(tc) {
-  const maxLine = Math.max(tc.attackLine, tc.playLine, tc.defLine);
-  const avgLine = (tc.attackLine + tc.playLine + tc.defLine) / 3;
-  if (maxLine >= 90 || tc.defLine >= 85) {
-    return {
-      level: "EXTREME RISK",
-      text: "Extreme high lines / max push: Massive space behind your backline for counter-attacks and heavy stamina drain!"
-    };
-  }
-  if (avgLine >= 72 || tc.defLine >= 72) {
-    return {
-      level: "HIGH RISK",
-      text: "High line trade-off: Stronger forward & pressing reach, but faster attackers can punish space behind."
-    };
-  }
-  if (avgLine <= 28) {
-    return {
-      level: "DEEP RISK",
-      text: "Very deep setup: Shields the box, but invites sustained opponent pressure and limits quick outlet options."
-    };
-  }
-  return {
-    level: "BALANCED",
-    text: "Balanced line height: Every tactic and line slider still carries real risk-reward trade-offs."
-  };
-}
-
-function getTacticLabel() {
-  const tc = getTacticConfig();
-  return `${tc.style} • ${tc.attack} • ${tc.block} (${tc.def}) | Lines A${tc.attackLine}/P${tc.playLine}/D${tc.defLine}`;
-}
-
-function describeLine(val, type) {
-  const warn = val >= 85 ? " ⚠ EXTREME EXPOSURE" : val >= 72 ? " (High risk)" : "";
-  if (type === "attack") {
-    if (val >= 75) return `Very high forward line crowding box${warn}`;
-    if (val >= 40) return `Balanced attacking push into final third${warn}`;
-    return "Deep forward line looking to break quickly";
-  }
-  if (type === "play") {
-    if (val >= 75) return `Aggressive high press & play line${warn}`;
-    if (val >= 40) return `Midfield-focused pressing & build-up${warn}`;
-    return "Cautious deep containment / retention line";
-  }
-  if (val >= 75) return `High backline — huge space behind if beaten${warn}`;
-  if (val >= 40) return `Standard mid-height defensive line${warn}`;
-  return "Deep backline protecting penalty area";
-}
-
-function simulateSingleMatch(homeId, awayId, neutral = false) {
-  let homeOvr = typeof homeId === "number" ? homeId : getTeamRating(homeId);
-  let awayOvr = typeof awayId === "number" ? awayId : getTeamRating(awayId);
-  const isUserHome = homeId === "zvx";
-  const isUserAway = awayId === "zvx";
-  const tc = getTacticConfig();
-
-  let userAtkMult = 1.0;
-  let userDefMult = 1.0;
-
-  if (isUserHome || isUserAway) {
-    const uStats = getTeamCoreAvg("zvx");
-    const oppStats = typeof (isUserHome ? awayId : homeId) === "string"
-      ? getTeamCoreAvg(isUserHome ? awayId : homeId)
-      : { pac: awayOvr, sho: awayOvr, pas: awayOvr, dri: awayOvr, def: awayOvr, phy: awayOvr };
-
-    const atkStatFactor = ((uStats.sho + uStats.pas + uStats.dri) / 3 - 75) * 0.008;
-    const defStatFactor = ((uStats.def + uStats.phy) / 2 - (oppStats.sho + oppStats.pac) / 2) * 0.007;
-    userAtkMult *= clamp(1 + atkStatFactor, 0.82, 1.24);
-    userDefMult *= clamp(1 - defStatFactor, 0.78, 1.25);
-
-    const oppOvr = isUserHome ? awayOvr : homeOvr;
-    const ownOvr = isUserHome ? homeOvr : awayOvr;
-    const isUnderdog = oppOvr > ownOvr;
-
-    switch (tc.style) {
-      case "High Press": ownOvrAdd(1.1); userAtkMult *= 1.13; userDefMult *= 1.14; break;
-      case "Gegenpressing / Counter-Press": ownOvrAdd(1.2); userAtkMult *= 1.14; userDefMult *= 1.09; break;
-      case "Kick and Rush": ownOvrAdd(isUnderdog ? 1.4 : 0.2); userAtkMult *= 1.08 + ((uStats.phy + uStats.pac) / 2 - 75) * 0.004; userDefMult *= 1.08; break;
-      case "Counter-Attack": ownOvrAdd(isUnderdog ? 2.1 : -0.3); userAtkMult *= isUnderdog ? 1.15 : 0.96; userDefMult *= isUnderdog ? 0.96 : 1.06; break;
-      case "Possession Play": ownOvrAdd(0.7); userAtkMult *= 1.06 + (uStats.pas - 75) * 0.003; userDefMult *= 0.96; break;
-      case "Tiki-Taka": ownOvrAdd(0.9); userAtkMult *= 1.11 + ((uStats.pas + uStats.dri) / 2 - 75) * 0.004; userDefMult *= 1.03; break;
-    }
-
-    switch (tc.attack) {
-      case "Attacking Width": userAtkMult *= 1.06; userDefMult *= 1.02; break;
-      case "Half-Spaces": userAtkMult *= 1.09; userDefMult *= 1.03; break;
-      case "Overloads": userAtkMult *= 1.08; userDefMult *= 1.06; break;
-      case "Getting in Behind": userAtkMult *= 1.09 + (uStats.pac - 75) * 0.004; userDefMult *= 1.07; break;
-    }
-
-    switch (tc.block) {
-      case "Low Block": ownOvrAdd(isUnderdog ? 1.1 : 0.1); userAtkMult *= 0.82; userDefMult *= 0.80; break;
-      case "Mid-Block": ownOvrAdd(0.5); userAtkMult *= 0.97; userDefMult *= 0.92; break;
-      case "High Block": ownOvrAdd(0.7); userAtkMult *= 1.08; userDefMult *= 1.12; break;
-    }
-
-    switch (tc.def) {
-      case "Offside Trap": userDefMult *= 0.91; if (Math.random() < 0.22) userDefMult *= 1.28; break;
-      case "Zonal Marking": userDefMult *= 0.96; if (Math.random() < 0.12) userDefMult *= 1.12; break;
-      case "Compactness": ownOvrAdd(0.5); userDefMult *= 0.89; userAtkMult *= 0.96; break;
-    }
-
-    const atkDelta = (tc.attackLine - 50) / 50;
-    const playDelta = (tc.playLine - 50) / 50;
-    const defDelta = (tc.defLine - 50) / 50;
-    const maxLine = Math.max(tc.attackLine, tc.playLine, tc.defLine);
-    const extremePenalty = maxLine >= 85 ? ((maxLine - 84) * 0.018) : 0;
-
-    userAtkMult *= clamp(1 + atkDelta * 0.15 + playDelta * 0.06, 0.78, 1.24);
-    userDefMult *= clamp(1 + atkDelta * 0.09 + playDelta * 0.10 + defDelta * 0.16 + extremePenalty, 0.76, 1.48);
-    ownOvrAdd(playDelta * 0.8 - Math.max(0, defDelta) * 0.5 - extremePenalty * 6);
-  }
-
-  function ownOvrAdd(val) {
-    if (isUserHome) homeOvr += val;
-    if (isUserAway) awayOvr += val;
-  }
-
-  const homeAdv = neutral ? 0 : 2.1;
-  const diff = (homeOvr + homeAdv) - awayOvr;
-
-  let homeLambda = 1.38 + diff * 0.095 + (Math.random() - 0.5) * 0.45;
-  let awayLambda = 1.15 - diff * 0.085 + (Math.random() - 0.5) * 0.45;
-
-  if (isUserHome) {
-    homeLambda *= userAtkMult;
-    awayLambda *= userDefMult;
-  } else if (isUserAway) {
-    awayLambda *= userAtkMult;
-    homeLambda *= userDefMult;
-  }
-
-  const hg = poissonGoals(homeLambda);
-  const ag = poissonGoals(awayLambda);
-
-  if (typeof homeId === "string" && state.clubs[homeId]) creditMatchStats(homeId, hg);
-  if (typeof awayId === "string" && state.clubs[awayId]) creditMatchStats(awayId, ag);
-
-  return { hg, ag };
-}
-
-function creditMatchStats(clubId, goals) {
-  const xi = getStartingXI(clubId);
-  xi.forEach(p => p.apps++);
-  const attackers = xi.filter(p => p.pos === "FWD" || p.pos === "MID");
-  for (let i = 0; i < goals; i++) {
-    const scorer = attackers.length ? pick(attackers) : pick(xi);
-    if (scorer) scorer.goals++;
-    const assister = attackers.length ? pick(attackers) : pick(xi);
-    if (assister && assister.id !== scorer.id) assister.assists++;
-  }
-}
-
-function updateTable(table, homeId, awayId, hg, ag) {
-  const h = table[homeId];
-  const a = table[awayId];
-  if (!h || !a) return;
-  h.p++; a.p++;
-  h.gf += hg; h.ga += ag;
-  a.gf += ag; a.ga += hg;
-  if (hg > ag) { h.w++; h.pts += 3; a.l++; }
-  else if (ag > hg) { a.w++; a.pts += 3; h.l++; }
-  else { h.d++; a.d++; h.pts += 1; a.pts += 1; }
-}
-
-function getSortedTable(tableObj) {
-  return Object.values(tableObj).sort((a, b) => {
-    if (b.pts !== a.pts) return b.pts - a.pts;
-    const gdA = a.gf - a.ga, gdB = b.gf - b.ga;
-    if (gdB !== gdA) return gdB - gdA;
-    return b.gf - a.gf;
-  });
-}
-
-function simulateUefaRound(weekNum, newResults) {
-  const u = state.uefa;
-  const oppName = pick(EURO_GIANTS).name;
-  const { hg, ag } = simulateSingleMatch("zvx", rand(79, 88), false);
-  const won = hg > ag;
-  const draw = hg === ag;
-
-  if (draw) {
-    adjustRelationship(null, -2, oppName);
-    u.matches.push(`MW ${weekNum} (${u.comp}): Zavx United ${hg} - ${ag} ${oppName} (Draw)`);
-    newResults.push({ text: `European Draw: Zavx United ${hg} - ${ag} ${oppName}`, highlight: true });
-    state.budget = Math.round((state.budget + 1.2) * 10) / 10;
-  } else if (won) {
-    adjustRelationship(null, -6, oppName);
-    u.matches.push(`MW ${weekNum} (${u.comp}): Zavx United ${hg} - ${ag} ${oppName} (Win!)`);
-    newResults.push({ text: `European Win: Zavx United ${hg} - ${ag} ${oppName}!`, highlight: true });
-    state.budget = Math.round((state.budget + 3.5) * 10) / 10;
-    if (weekNum >= 36) {
-      u.won = true;
-      u.stage = "Champions";
-      state.budget = Math.round((state.budget + 15.0) * 10) / 10;
-      state.trophies.push(`${u.comp} (${state.yearLabel})`);
-      state.newsLog.unshift(`🏆 ZAVX UNITED WIN THE ${u.comp.toUpperCase()}!`);
-    }
-  } else {
-    adjustRelationship(null, -8, oppName);
-    u.matches.push(`MW ${weekNum} (${u.comp}): Zavx United ${hg} - ${ag} ${oppName} (Eliminated)`);
-    newResults.push({ text: `European Exit: Zavx United ${hg} - ${ag} ${oppName}`, highlight: true });
-    u.eliminated = true;
-    u.stage = "Eliminated";
-  }
-}
-
-function simulateWeek() {
-  const userLeague = state.clubs["zvx"].league;
-  const maxWeeks = userLeague === "PL" ? 38 : 46;
-  if (state.week > maxWeeks) return;
-
-  const weekNum = state.week;
-  const newResults = [];
-  const activeFixtures = weekNum <= 38 ? state.plFixtures[weekNum - 1] : state.chFixtures[weekNum - 1];
-
-  if (weekNum <= 38) {
-    state.plFixtures[weekNum - 1].forEach(m => {
-      if (!m.played) {
-        const { hg, ag } = simulateSingleMatch(m.home, m.away);
-        m.played = true; m.hg = hg; m.ag = ag;
-        updateTable(state.plTable, m.home, m.away, hg, ag);
-        if (m.home === "zvx" || m.away === "zvx") {
-          const oppId = m.home === "zvx" ? m.away : m.home;
-          const rel = getRelationship(oppId);
-          const userWon = (m.home === "zvx" && hg > ag) || (m.away === "zvx" && ag > hg);
-          adjustRelationship(oppId, userWon ? -5 : -2);
-          const tag = rel.label !== "Neutral" ? ` [${rel.label}]` : "";
-          newResults.push({
-            text: `PL MW ${weekNum}: ${state.clubs[m.home].name} ${hg} - ${ag} ${state.clubs[m.away].name}${tag}`,
-            highlight: true
-          });
-        }
-      }
-    });
-  }
-
-  if (weekNum <= 46) {
-    state.chFixtures[weekNum - 1].forEach(m => {
-      if (!m.played) {
-        const { hg, ag } = simulateSingleMatch(m.home, m.away);
-        m.played = true; m.hg = hg; m.ag = ag;
-        updateTable(state.chTable, m.home, m.away, hg, ag);
-        if (m.home === "zvx" || m.away === "zvx") {
-          const oppId = m.home === "zvx" ? m.away : m.home;
-          const userWon = (m.home === "zvx" && hg > ag) || (m.away === "zvx" && ag > hg);
-          adjustRelationship(oppId, userWon ? -5 : -2);
-          newResults.push({
-            text: `Championship MW ${weekNum}: ${state.clubs[m.home].name} ${hg} - ${ag} ${state.clubs[m.away].name}`,
-            highlight: true
-          });
-        }
-      }
-    });
-  }
-
-  const uefaWeeks = [3, 6, 9, 12, 15, 18, 24, 28, 32, 36];
-  if (state.uefa.comp && !state.uefa.eliminated && !state.uefa.won && uefaWeeks.includes(weekNum)) {
-    simulateUefaRound(weekNum, newResults);
-  }
-
-  activeFixtures.slice(0, 3).forEach(m => {
-    if (m.home !== "zvx" && m.away !== "zvx") {
-      newResults.push({
-        text: `${userLeague} MW ${weekNum}: ${state.clubs[m.home].name} ${m.hg} - ${m.ag} ${state.clubs[m.away].name}`,
-        highlight: false
-      });
-    }
-  });
-
-  state.resultsLog = [...newResults, ...state.resultsLog].slice(0, 80);
-  state.week += 1;
-  if (state.week > maxWeeks) finalizeSeasonSummary();
-  saveState();
-  renderAll();
-}
-
-function simulateMulti(count) {
-  const maxWeeks = state.clubs["zvx"].league === "PL" ? 38 : 46;
-  for (let i = 0; i < count && state.week <= maxWeeks; i++) simulateWeek();
-}
-
-function simulateRestOfSeason() {
-  const maxWeeks = state.clubs["zvx"].league === "PL" ? 38 : 46;
-  while (state.week <= maxWeeks) simulateWeek();
-}
-
-function finalizeSeasonSummary() {
-  const plSorted = getSortedTable(state.plTable);
-  const chSorted = getSortedTable(state.chTable);
-  const userPosPl = plSorted.findIndex(r => r.id === "zvx") + 1;
-  const userPosCh = chSorted.findIndex(r => r.id === "zvx") + 1;
-
-  if (state.clubs["zvx"].league === "PL") {
-    const row = plSorted[userPosPl - 1];
-    state.history.unshift({
-      season: state.yearLabel, league: "Premier League",
-      pos: `${userPosPl}${ordinalSuffix(userPosPl)}`, pts: row.pts, euro: state.uefa.comp || "None"
-    });
-    if (userPosPl === 1) {
-      state.trophies.push(`Premier League (${state.yearLabel})`);
-      state.budget = Math.round((state.budget + 35) * 10) / 10;
-      state.newsLog.unshift(`🏆 PREMIER LEAGUE CHAMPIONS! Zavx United lift the trophy!`);
-    } else if (userPosPl <= 4) {
-      state.budget = Math.round((state.budget + 22) * 10) / 10;
-      state.newsLog.unshift(`⭐ Top 4 finish! Zavx United qualify for the UEFA Champions League.`);
-    } else if (userPosPl <= 6) {
-      state.budget = Math.round((state.budget + 12) * 10) / 10;
-      state.newsLog.unshift(`🟠 Top 6 finish! Zavx United qualify for the UEFA Europa League.`);
-    } else if (userPosPl === 7) {
-      state.budget = Math.round((state.budget + 8) * 10) / 10;
-      state.newsLog.unshift(`🟢 7th place finish! Zavx United qualify for the UEFA Conference League.`);
-    } else if (userPosPl >= 18) {
-      state.newsLog.unshift(`🔻 Relegated to the EFL Championship for next season.`);
-    } else {
-      state.budget = Math.round((state.budget + 10) * 10) / 10;
-      state.newsLog.unshift(`✅ Premier League survival secured! Prize money added to budget.`);
-    }
-  } else {
-    const row = chSorted[userPosCh - 1];
-    state.history.unshift({
-      season: state.yearLabel, league: "Championship",
-      pos: `${userPosCh}${ordinalSuffix(userPosCh)}`, pts: row.pts, euro: "None"
-    });
-    if (userPosCh <= 2) {
-      state.budget = Math.round((state.budget + 25) * 10) / 10;
-      state.newsLog.unshift(`⬆️ AUTOMATIC PROMOTION back to the Premier League!`);
-    } else if (userPosCh <= 6) {
-      if (Math.random() < 0.45) {
-        state.budget = Math.round((state.budget + 25) * 10) / 10;
-        state.newsLog.unshift(`🎉 PLAY-OFF FINAL VICTORY! Zavx United are back in the Premier League!`);
-      } else {
-        state.newsLog.unshift(`💔 Heartbreak in the Championship Play-Offs. Another push next season.`);
-      }
-    }
-  }
-}
-
-function advanceSeason() {
-  const plSorted = getSortedTable(state.plTable);
-  const chSorted = getSortedTable(state.chTable);
-  const plIds = plSorted.map(r => r.id);
-  const chIds = chSorted.map(r => r.id);
-
-  const relFromPl = plIds.slice(-3);
-  const promToPl = chIds.slice(0, 2);
-  const chPlayoffWinner = chIds[2 + rand(0, 3)];
-  if (!promToPl.includes(chPlayoffWinner)) promToPl.push(chPlayoffWinner);
-
-  const nextPlIds = plIds.filter(id => !relFromPl.includes(id)).concat(promToPl);
-  const nextChIds = chIds.filter(id => !promToPl.includes(id)).concat(relFromPl);
-
-  nextPlIds.forEach(id => { state.clubs[id].league = "PL"; });
-  nextChIds.forEach(id => { state.clubs[id].league = "CH"; });
-
-  const nextPlayers = [];
-  state.players.forEach(p => {
-    if (p.clubId === "FOREIGN") {
-      p.age += 1;
-      if (p.age > 35) nextPlayers.push(createRetiredRegen(p, "FOREIGN", pick(EURO_GIANTS).name));
-      else { p.value = calcValue(p.ovr, p.pot, p.age); nextPlayers.push(p); }
-      return;
-    }
-    p.age += 1;
-    if (p.age < 23 && p.ovr < p.pot) {
-      p.ovr = Math.min(p.pot, p.ovr + rand(1, 3));
-      p.stats = generateCoreStats(p.ovr, p.pos);
-    } else if (p.age >= 31) {
-      p.ovr = Math.max(62, p.ovr - rand(1, 3));
-      p.stats = generateCoreStats(p.ovr, p.pos);
-    }
-    p.value = calcValue(p.ovr, p.pot, p.age);
-    const retireChance = p.age >= 36 ? 0.85 : p.age >= 34 ? 0.35 : 0;
-    if (Math.random() < retireChance) {
-      const targetClub = p.clubId === "zvx" ? "FOREIGN" : p.clubId;
-      const foreignName = targetClub === "FOREIGN" ? pick(EURO_GIANTS).name : undefined;
-      nextPlayers.push(createRetiredRegen(p, targetClub, foreignName));
-    } else {
-      nextPlayers.push(p);
-    }
-  });
-  state.players = nextPlayers;
-
-  state.academyPlayers = state.academyPlayers
-    .map(ap => {
-      const nextAge = ap.age + 1;
-      const nextOvr = Math.min(ap.pot, ap.ovr + rand(1, 3));
-      return {
-        ...ap, age: nextAge, ovr: nextOvr,
-        stats: generateCoreStats(nextOvr, ap.pos),
-        value: calcValue(nextOvr, ap.pot, nextAge)
-      };
-    })
-    .filter(ap => ap.age <= 18);
-
-  let uefaComp = null;
-  if (state.clubs["zvx"].league === "PL") {
-    const pos = nextPlIds.indexOf("zvx") + 1;
-    if (pos <= 4) uefaComp = "Champions League";
-    else if (pos <= 6) uefaComp = "Europa League";
-    else if (pos === 7) uefaComp = "Conference League";
-  }
-
-  state.season += 1;
-  const startYr = 2026 + (state.season - 1);
-  state.yearLabel = `${startYr}/${String((startYr + 1) % 100).padStart(2, "0")}`;
-  state.week = 1;
-  state.budget = Math.round((state.budget + 12.0) * 10) / 10;
-  state.plFixtures = buildRoundRobin(nextPlIds);
-  state.chFixtures = buildRoundRobin(nextChIds);
-  state.plTable = createEmptyTable(nextPlIds);
-  state.chTable = createEmptyTable(nextChIds);
-  state.uefa = { comp: uefaComp, stage: uefaComp ? "League Phase" : "Not Qualified", matches: [], eliminated: false, won: false };
-  state.resultsLog = [];
-  state.newsLog.unshift(`Season ${state.yearLabel} kicked off! Transfer window is open.`);
-  saveState();
-  renderAll();
-}
-
-function buyPlayer(playerId) {
-  if (!isWindowOpen()) return alert("Transfer window is currently closed!");
-  const p = state.players.find(item => item.id === playerId);
-  if (!p || p.clubId === "zvx") return;
-  if (p.ovr >= 90 && p.age === 18 && !boosterUnlocked) {
-    return alert("90-rated 18y/o wonderkids require the Zizou1 booster password!");
-  }
-  if (state.budget < p.value) return alert("Not enough transfer budget!");
-  state.budget = Math.round((state.budget - p.value) * 10) / 10;
-  p.clubId = "zvx";
-  p.foreignClub = undefined;
-  state.newsLog.unshift(`✍️ Signed ${p.name} (${p.pos}, ${p.age}y/o, ${p.ovr} OVR) for £${p.value.toFixed(1)}M!`);
-  saveState();
-  renderAll();
-}
-
-function sellPlayer(playerId) {
-  if (!isWindowOpen()) return alert("Transfer window is currently closed!");
-  const squad = getClubSquad("zvx");
-  if (squad.length <= 13) return alert("Keep at least 13 players in the squad!");
-  const p = state.players.find(item => item.id === playerId && item.clubId === "zvx");
-  if (!p) return;
-  const fee = Math.round(p.value * 0.85 * 10) / 10;
-  state.budget = Math.round((state.budget + fee) * 10) / 10;
-  p.clubId = "FOREIGN";
-  p.foreignClub = pick(EURO_GIANTS).name;
-  state.newsLog.unshift(`💸 Sold ${p.name} (${p.ovr} OVR) for £${fee.toFixed(1)}M.`);
-  saveState();
-  renderAll();
-}
-
-function sendScoutMission() {
-  const errEl = document.getElementById("scout-error");
-  errEl.textContent = "";
-  if (state.scoutMissions.length >= 3) return (errEl.textContent = "Maximum 3 active scouting missions allowed.");
-  const country = document.getElementById("scout-country-select").value;
-  if (!SCOUT_COUNTRIES.includes(country)) return (errEl.textContent = "Invalid scouting country.");
-  if (state.scoutMissions.some(m => m.country === country)) return (errEl.textContent = `Already scouting ${country}! Pick a different country.`);
-  const cost = parseFloat(document.getElementById("scout-tier-select").value) || 3.5;
-  if (state.budget < cost) return (errEl.textContent = `Not enough budget (£${cost.toFixed(1)}M required).`);
-
-  state.budget = Math.round((state.budget - cost) * 10) / 10;
-  const count = cost >= 15 ? 4 : cost >= 8 ? 3 : 2;
-  state.scoutMissions.push({
-    id: "sm_" + Math.random().toString(36).slice(2, 9),
-    country, cost,
-    prospects: Array.from({ length: count }, () => generateScoutProspect(country, cost))
-  });
-  state.newsLog.unshift(`🔎 Sent a £${cost.toFixed(1)}M youth scouting mission to ${country}!`);
-  saveState();
-  renderAll();
-}
-
-function recallScoutMission(missionId) {
-  state.scoutMissions = state.scoutMissions.filter(m => m.id !== missionId);
-  saveState();
-  renderAcademy();
-}
-
-function signProspectToAcademy(missionId, prospectId) {
-  const mission = state.scoutMissions.find(m => m.id === missionId);
-  if (!mission) return;
-  const idx = mission.prospects.findIndex(p => p.id === prospectId);
-  if (idx === -1) return;
-  const [prospect] = mission.prospects.splice(idx, 1);
-  if (prospect.age > 18) return;
-  state.academyPlayers.unshift(prospect);
-  if (mission.prospects.length === 0) {
-    state.scoutMissions = state.scoutMissions.filter(m => m.id !== missionId);
-  }
-  state.newsLog.unshift(`🎓 Signed ${prospect.name} (${prospect.country}, ${prospect.pos}, ${prospect.age}y/o) to the Youth Academy!`);
-  saveState();
-  renderAll();
-}
-
-function promoteAcademyPlayer(academyId) {
-  const idx = state.academyPlayers.findIndex(p => p.id === academyId);
-  if (idx === -1) return;
-  const [ap] = state.academyPlayers.splice(idx, 1);
-  state.players.unshift({ ...ap, id: "p_" + Math.random().toString(36).slice(2, 9), clubId: "zvx", foreignClub: undefined });
-  state.newsLog.unshift(`⬆️ Promoted academy graduate ${ap.name} (${ap.pos}, ${ap.ovr} OVR) to the First Team!`);
-  saveState();
-  renderAll();
-}
-
-function releaseAcademyPlayer(academyId) {
-  state.academyPlayers = state.academyPlayers.filter(p => p.id !== academyId);
-  saveState();
-  renderAcademy();
-}
-
-// SPREAD VIA EMAIL
-function openSpreadMailClient() {
-  const to = (document.getElementById("spread-email-to")?.value || "").trim();
-  const subj = document.getElementById("spread-email-subject")?.value || "Check out Zavx United FC!";
-  const rawBody = document.getElementById("spread-email-body")?.value || "";
-  const body = rawBody.includes(SPREAD_URL) ? rawBody : `${rawBody}\n${SPREAD_URL}`.trim();
-  const mailto = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-  window.location.href = mailto;
-  document.getElementById("spread-status").textContent = `Opened email composer with ${SPREAD_URL}`;
-}
-
-function copySpreadLink() {
-  const rawBody = document.getElementById("spread-email-body")?.value || "";
-  const text = rawBody.includes(SPREAD_URL) ? rawBody : `${rawBody}\n${SPREAD_URL}`.trim();
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).catch(() => {});
-  }
-  document.getElementById("spread-status").textContent = `Copied invite & link (${SPREAD_URL})!`;
-}
-
-// PASSWORD-PROTECTED SUGGESTION BOX ("Zizou1")
-function unlockSuggestions(e) {
-  e.preventDefault();
-  const input = document.getElementById("suggestion-password");
-  if (input.value === ACCESS_PASS) {
-    suggestionsUnlocked = true;
-    input.value = "";
-    document.getElementById("suggestion-error").textContent = "";
-    syncSuggestionUi();
-  } else {
-    document.getElementById("suggestion-error").textContent = "Incorrect password.";
-  }
-}
-
-function lockSuggestions() {
-  suggestionsUnlocked = false;
-  syncSuggestionUi();
-}
-
-function syncSuggestionUi() {
-  document.getElementById("suggestion-lock-box").classList.toggle("hidden", suggestionsUnlocked);
-  document.getElementById("suggestion-panel-box").classList.toggle("hidden", !suggestionsUnlocked);
-  if (suggestionsUnlocked) renderSuggestions();
-}
-
-function submitSuggestion(e) {
-  e.preventDefault();
-  if (!suggestionsUnlocked) return alert("Unlock the Suggestion Box first.");
-  const author = (document.getElementById("suggestion-author").value || "").trim() || "Manager";
-  const text = (document.getElementById("suggestion-text").value || "").trim();
-  if (!text) return;
-  if (!Array.isArray(state.suggestions)) state.suggestions = [];
-  state.suggestions.unshift({
-    id: "sg_" + Math.random().toString(36).slice(2, 9),
-    author,
-    text,
-    date: new Date().toLocaleDateString()
-  });
-  document.getElementById("suggestion-text").value = "";
-  document.getElementById("suggestion-status").textContent = "Suggestion saved!";
-  saveState();
-  renderSuggestions();
-}
-
-function renderSuggestions() {
-  const list = document.getElementById("suggestions-list");
-  if (!list) return;
-  const items = state.suggestions || [];
-  list.innerHTML = items.length
-    ? items.map(s => `<div class="feed-item"><strong>${s.author}</strong> <span style="color:var(--muted);font-size:0.74rem;">• ${s.date}</span><div style="margin-top:4px;">${s.text}</div></div>`).join("")
-    : `<div class="feed-item">No suggestions saved yet.</div>`;
-}
-
-// PASSWORD-PROTECTED BOOSTER ("Zizou1")
-function unlockBooster(e) {
-  e.preventDefault();
-  const input = document.getElementById("booster-password");
-  if (input.value === ACCESS_PASS) {
-    boosterUnlocked = true;
-    input.value = "";
-    document.getElementById("booster-error").textContent = "";
-    syncBoosterUi();
-  } else {
-    document.getElementById("booster-error").textContent = "Incorrect password.";
-  }
-}
-
-function lockBooster() { boosterUnlocked = false; syncBoosterUi(); }
-
-function syncBoosterUi() {
-  document.getElementById("booster-lock-box").classList.toggle("hidden", boosterUnlocked);
-  document.getElementById("booster-panel-box").classList.toggle("hidden", !boosterUnlocked);
-}
-
-function addCustomPlayerToZavx(e) {
-  e.preventDefault();
-  if (!boosterUnlocked) return alert("Unlock the booster first.");
-  const name = document.getElementById("custom-p-name").value.trim();
-  const pos = document.getElementById("custom-p-pos").value;
-  const age = clamp(parseInt(document.getElementById("custom-p-age").value, 10) || 18, 16, 36);
-  const ovr = clamp(parseInt(document.getElementById("custom-p-ovr").value, 10) || 90, 60, 99);
-  if (!name) return;
-  const pot = clamp(Math.max(ovr, ovr + (age <= 20 ? 4 : 0)), 60, 99);
-  state.players.unshift({
-    id: "cp_" + Math.random().toString(36).slice(2, 9),
-    name, pos, age, ovr, pot,
-    stats: generateCoreStats(ovr, pos),
-    clubId: "zvx", goals: 0, assists: 0, apps: 0,
-    value: calcValue(ovr, pot, age)
-  });
-  document.getElementById("custom-p-name").value = "";
-  document.getElementById("booster-status").textContent = `Added ${name} (${pos}, Age ${age}, ${ovr} OVR) to Zavx United!`;
-  saveState();
-  renderAll();
-}
-
-function spawnWonderkidToZavx() {
-  if (!boosterUnlocked) return alert("Unlock the booster first.");
-  const pot = rand(93, 96);
-  const pos = pick(["GK", "DEF", "MID", "FWD"]);
-  const wk = {
-    id: "wk_" + Math.random().toString(36).slice(2, 9),
-    name: `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)}`,
-    pos, age: 18, ovr: 90, pot,
-    stats: generateCoreStats(90, pos),
-    clubId: "zvx", goals: 0, assists: 0, apps: 0,
-    value: calcValue(90, pot, 18)
-  };
-  state.players.unshift(wk);
-  document.getElementById("booster-status").textContent = `Spawned wonderkid ${wk.name} (${wk.pos}, Age 18, 90 OVR) into Zavx United!`;
-  saveState();
-  renderAll();
-}
-
-function updateTacticSettings() {
-  state.tacticConfig = {
-    style: document.getElementById("tactic-style").value,
-    attack: document.getElementById("tactic-attack").value,
-    block: document.getElementById("tactic-block").value,
-    def: document.getElementById("tactic-def").value,
-    attackLine: clampLine(document.getElementById("line-attack").value, 65),
-    playLine: clampLine(document.getElementById("line-play").value, 60),
-    defLine: clampLine(document.getElementById("line-def").value, 50)
-  };
-  saveState();
-  renderAll();
-}
-
-function switchTab(tabName, btnEl) {
-  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
-  if (btnEl) btnEl.classList.add("active");
-  document.querySelectorAll("main > section").forEach(sec => sec.classList.add("hidden"));
-  document.getElementById("tab-" + tabName).classList.remove("hidden");
-
-  if (tabName === "transfers") renderMarket();
-  if (tabName === "academy") renderAcademy();
-  if (tabName === "relationships") renderRelationships();
-  if (tabName === "tables") renderFullTable();
-  if (tabName === "uefa") renderUefa();
-  if (tabName === "history") renderHistory();
-  if (tabName === "suggestions") syncSuggestionUi();
-  if (tabName === "booster") syncBoosterUi();
-}
-
-function ordinalSuffix(n) {
-  if (n % 100 >= 11 && n % 100 <= 13) return "th";
-  if (n % 10 === 1) return "st";
-  if (n % 10 === 2) return "nd";
-  if (n % 10 === 3) return "rd";
-  return "th";
-}
-
-function renderAll() {
-  applyTheme(state.theme);
-  const userLeague = state.clubs["zvx"].league;
-  const maxWeeks = userLeague === "PL" ? 38 : 46;
-  const seasonOver = state.week > maxWeeks;
-  const ovr = getTeamRating("zvx");
-  const tc = getTacticConfig();
-  const risk = getLineRiskSummary(tc);
-
-  document.getElementById("header-sub").textContent =
-    `Season ${state.yearLabel} • ${userLeague === "PL" ? "Premier League" : "EFL Championship"} • ${seasonOver ? "Season Complete" : "Matchweek " + state.week}`;
-  document.getElementById("stat-ovr").textContent = ovr;
-  document.getElementById("stat-budget").textContent = `£${state.budget.toFixed(1)}M`;
-  document.getElementById("stat-window").textContent = isWindowOpen() ? "OPEN" : "CLOSED";
-  document.getElementById("stat-euro").textContent = state.uefa.comp || "None";
-
-  document.getElementById("tactic-style").value = tc.style;
-  document.getElementById("tactic-attack").value = tc.attack;
-  document.getElementById("tactic-block").value = tc.block;
-  document.getElementById("tactic-def").value = tc.def;
-  document.getElementById("line-attack").value = tc.attackLine;
-  document.getElementById("line-play").value = tc.playLine;
-  document.getElementById("line-def").value = tc.defLine;
-
-  const atkValEl = document.getElementById("val-attack-line");
-  const playValEl = document.getElementById("val-play-line");
-  const defValEl = document.getElementById("val-def-line");
-  atkValEl.textContent = `${tc.attackLine} / 100`;
-  playValEl.textContent = `${tc.playLine} / 100`;
-  defValEl.textContent = `${tc.defLine} / 100`;
-  atkValEl.classList.toggle("danger", tc.attackLine >= 85);
-  playValEl.classList.toggle("danger", tc.playLine >= 85);
-  defValEl.classList.toggle("danger", tc.defLine >= 85);
-
-  document.getElementById("box-attack-line").classList.toggle("risk-high", tc.attackLine >= 85);
-  document.getElementById("box-play-line").classList.toggle("risk-high", tc.playLine >= 85);
-  document.getElementById("box-def-line").classList.toggle("risk-high", tc.defLine >= 85);
-
-  document.getElementById("desc-attack-line").textContent = describeLine(tc.attackLine, "attack");
-  document.getElementById("desc-play-line").textContent = describeLine(tc.playLine, "play");
-  document.getElementById("desc-def-line").textContent = describeLine(tc.defLine, "def");
-  document.getElementById("tactic-risk-warning").textContent = `${risk.level}: ${risk.text}`;
-  document.getElementById("tactic-summary-label").textContent = getTacticLabel();
-
-  const box = document.getElementById("next-fixture-box");
-  if (seasonOver) {
-    box.innerHTML = `<div style="color:var(--muted);font-size:0.85rem;">SEASON FINISHED</div><div class="fixture-teams">Ready for Next Season</div><div style="font-size:0.82rem;color:var(--green)">Check Club History or click Start Next Season.</div>`;
-  } else {
-    const roundMatches = userLeague === "PL" ? state.plFixtures[state.week - 1] : state.chFixtures[state.week - 1];
-    const fix = roundMatches.find(m => m.home === "zvx" || m.away === "zvx");
-    const hClub = state.clubs[fix.home];
-    const aClub = state.clubs[fix.away];
-    const oppId = hClub.id === "zvx" ? aClub.id : hClub.id;
-    const rel = getRelationship(oppId);
-    const relCls = rel.label.includes("Derby") ? "rel-derby" : rel.label.includes("Rival") ? "rel-rival" : rel.label.includes("Abroad") ? "rel-abroad" : "rel-neutral";
-    box.innerHTML = `<div style="color:var(--muted);font-size:0.8rem;">MATCHWEEK ${state.week} OF ${maxWeeks} • <span class="rel-tag ${relCls}">${rel.label} (${rel.score})</span></div><div class="fixture-teams">${hClub.name} (${getTeamRating(hClub.id)} OVR) vs ${aClub.name} (${getTeamRating(aClub.id)} OVR)</div><div style="font-size:0.78rem;color:var(--accent-2)">Tactic: ${getTacticLabel()}</div>`;
-  }
-
-  document.getElementById("btn-sim-week").disabled = seasonOver;
-  document.getElementById("btn-sim-5").disabled = seasonOver;
-  document.getElementById("btn-sim-season").disabled = seasonOver;
-  document.getElementById("btn-next-season").classList.toggle("hidden", !seasonOver);
-
-  document.getElementById("results-feed").innerHTML = state.resultsLog.length
-    ? state.resultsLog.map(r => `<div class="feed-item ${r.highlight ? "highlight" : ""}">${r.text}</div>`).join("")
-    : `<div class="feed-item">No matches simulated yet. Hit <strong>Sim Matchweek</strong> to kick off!</div>`;
-
-  document.getElementById("news-feed").innerHTML = state.newsLog.map(n => `<div class="feed-item">${n}</div>`).join("");
-
-  const activeTable = getSortedTable(userLeague === "PL" ? state.plTable : state.chTable);
-  document.getElementById("mini-table").innerHTML = `
-    <thead><tr><th>#</th><th>Club</th><th>P</th><th>GD</th><th>Pts</th></tr></thead>
-    <tbody>
-      ${activeTable.map((row, i) => {
-        const c = state.clubs[row.id];
-        const gd = row.gf - row.ga;
-        return `<tr class="${c.isUser ? "zavx-row" : ""}"><td>${i+1}</td><td>${c.name}</td><td>${row.p}</td><td>${gd > 0 ? "+"+gd : gd}</td><td><strong>${row.pts}</strong></td></tr>`;
-      }).join("")}
-    </tbody>
-  `;
-
-  renderSquad();
-  renderMarket();
-  renderAcademy();
-  renderRelationships();
-}
-
-function renderSquad() {
-  const squad = getClubSquad("zvx");
-  const xiIds = new Set(getStartingXI("zvx").map(p => p.id));
-  const winOpen = isWindowOpen();
-
-  document.getElementById("squad-table").innerHTML = `
-    <thead><tr><th>Role</th><th>Player</th><th>Pos</th><th>Age</th><th>OVR</th><th>POT</th><th>PAC / SHO / PAS / DRI / DEF / PHY</th><th>Value</th><th>Action</th></tr></thead>
-    <tbody>
-      ${squad.map(p => {
-        const s = ensurePlayerStats(p);
-        const inXi = xiIds.has(p.id);
-        return `
-          <tr class="${inXi ? "zavx-row" : ""}">
-            <td>${inXi ? "<span style='color:var(--green)'>★ XI</span>" : "<span style='color:var(--muted)'>Sub</span>"}</td>
-            <td>${p.name}</td>
-            <td><span class="pos-badge pos-${p.pos}">${p.pos}</span></td>
-            <td>${p.age}</td>
-            <td><span class="ovr-pill ${p.ovr >= 86 ? "ovr-elite" : ""}">${p.ovr}</span></td>
-            <td>${p.pot}</td>
-            <td>
-              <span class="stat-mini">PAC ${s.pac}</span>
-              <span class="stat-mini">SHO ${s.sho}</span>
-              <span class="stat-mini">PAS ${s.pas}</span>
-              <span class="stat-mini">DRI ${s.dri}</span>
-              <span class="stat-mini">DEF ${s.def}</span>
-              <span class="stat-mini">PHY ${s.phy}</span>
-            </td>
-            <td>£${p.value.toFixed(1)}M</td>
-            <td><button class="btn btn-danger btn-sm" ${!winOpen || squad.length <= 13 ? "disabled" : ""} onclick="sellPlayer('${p.id}')">Sell</button></td>
-          </tr>
-        `;
-      }).join("")}
-    </tbody>
-  `;
-}
-
-function renderRelationships() {
-  const tbl = document.getElementById("relationships-table");
-  if (!tbl) return;
-  if (!state.relationships) state.relationships = initClubRelationships(state.clubs);
-
-  const entries = Object.entries(state.relationships)
-    .map(([key, r]) => {
-      const isEuro = key.startsWith("euro_");
-      const clubObj = isEuro ? null : state.clubs[key];
-      const name = isEuro ? (r.name || key.replace("euro_", "")) : (clubObj ? clubObj.name : key);
-      const league = isEuro ? "Europe (Abroad)" : (clubObj ? (clubObj.league === "PL" ? "Premier League" : "Championship") : "Club");
-      return { key, name, league, score: r.score, label: r.label };
-    })
-    .sort((a, b) => a.score - b.score);
-
-  tbl.innerHTML = `
-    <thead><tr><th>Club</th><th>Competition</th><th>Status</th><th>Relation Score</th></tr></thead>
-    <tbody>
-      ${entries.map(e => {
-        const cls = e.label.includes("Derby") ? "rel-derby"
-          : e.label.includes("Rival") ? "rel-rival"
-          : e.label.includes("Abroad") ? "rel-abroad"
-          : "rel-neutral";
-        return `
-          <tr>
-            <td><strong>${e.name}</strong></td>
-            <td style="color:var(--muted)">${e.league}</td>
-            <td><span class="rel-tag ${cls}">${e.label}</span></td>
-            <td><strong>${e.score > 0 ? "+" + e.score : e.score}</strong></td>
-          </tr>
-        `;
-      }).join("")}
-    </tbody>
-  `;
-}
-
-function renderAcademy() {
-  const countrySelect = document.getElementById("scout-country-select");
-  if (countrySelect) {
-    const activeCountries = new Set(state.scoutMissions.map(m => m.country));
-    const currentVal = countrySelect.value;
-    countrySelect.innerHTML = SCOUT_COUNTRIES.map(c => {
-      const inUse = activeCountries.has(c);
-      return `<option value="${c}" ${inUse ? "disabled" : ""}>${c}${inUse ? " (Active Mission)" : ""}</option>`;
-    }).join("");
-    if (currentVal && !activeCountries.has(currentVal)) {
-      countrySelect.value = currentVal;
-    } else {
-      const firstAvail = SCOUT_COUNTRIES.find(c => !activeCountries.has(c));
-      if (firstAvail) countrySelect.value = firstAvail;
-    }
-  }
-
-  document.getElementById("scout-slot-count").textContent = `${state.scoutMissions.length} / 3 Missions Active`;
-  document.getElementById("btn-send-scout").disabled = state.scoutMissions.length >= 3;
-
-  const grid = document.getElementById("scout-missions-grid");
-  grid.innerHTML = state.scoutMissions.length
-    ? state.scoutMissions.map(m => `
-        <div class="scout-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong>🌍 ${m.country}</strong>
-            <button class="btn btn-danger btn-sm" onclick="recallScoutMission('${m.id}')">Close</button>
+      <div class="card hidden" id="suggestion-open-card">
+        <h2>
+          <span>Suggestion Box</span>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="lockSuggestionBox()">Lock Box</button>
+        </h2>
+
+        <form onsubmit="addSuggestion(event)" style="max-width:680px;">
+          <div class="field">
+            <label for="suggestion-name">Name (Optional)</label>
+            <input type="text" id="suggestion-name" placeholder="Your name" />
           </div>
-          <div style="font-size:0.75rem;color:var(--muted);">Investment: £${m.cost.toFixed(1)}M • ${m.prospects.length} Prospects Found</div>
-          ${m.prospects.map(p => {
-            const s = ensurePlayerStats(p);
-            return `
-            <div class="prospect-row">
-              <div>
-                <div><strong>${p.name}</strong> <span class="pos-badge pos-${p.pos}">${p.pos}</span></div>
-                <div style="color:var(--muted);font-size:0.74rem;">Age ${p.age} • OVR ${p.ovr} • POT <strong style="color:${p.pot >= 90 ? "var(--amber)" : "var(--green)"}">${p.pot}</strong></div>
-                <div style="color:var(--muted);font-size:0.7rem;">PAC ${s.pac} • SHO ${s.sho} • PAS ${s.pas} • DRI ${s.dri} • DEF ${s.def} • PHY ${s.phy}</div>
-              </div>
-              <button class="btn btn-sm" onclick="signProspectToAcademy('${m.id}', '${p.id}')">+ Academy</button>
-            </div>
-          `;
-          }).join("")}
-        </div>
-      `).join("")
-    : `<div class="feed-item">No active scouting missions. Select one of the 10 eligible countries above to send a scout!</div>`;
 
-  document.getElementById("academy-count-badge").textContent = `${state.academyPlayers.length} Academy Player${state.academyPlayers.length === 1 ? "" : "s"}`;
-  document.getElementById("academy-table").innerHTML = `
-    <thead><tr><th>Prospect</th><th>Country</th><th>Pos</th><th>Age</th><th>OVR</th><th>POT</th><th>Stats</th><th>Action</th></tr></thead>
-    <tbody>
-      ${state.academyPlayers.length
-        ? state.academyPlayers.map(p => {
-            const s = ensurePlayerStats(p);
-            return `
-            <tr>
-              <td><strong>${p.name}</strong></td>
-              <td style="color:var(--muted)">${p.country}</td>
-              <td><span class="pos-badge pos-${p.pos}">${p.pos}</span></td>
-              <td>${p.age}</td>
-              <td><span class="ovr-pill">${p.ovr}</span></td>
-              <td><span class="ovr-pill ${p.pot >= 90 ? "ovr-wk" : p.pot >= 85 ? "ovr-elite" : ""}">${p.pot}</span></td>
-              <td><span class="stat-mini">PAC ${s.pac}</span><span class="stat-mini">SHO ${s.sho}</span><span class="stat-mini">PAS ${s.pas}</span><span class="stat-mini">DRI ${s.dri}</span><span class="stat-mini">DEF ${s.def}</span><span class="stat-mini">PHY ${s.phy}</span></td>
-              <td style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="btn btn-green btn-sm" onclick="promoteAcademyPlayer('${p.id}')">Promote</button>
-                <button class="btn btn-danger btn-sm" onclick="releaseAcademyPlayer('${p.id}')">Release</button>
-              </td>
-            </tr>
-          `;
-          }).join("")
-        : `<tr><td colspan="8" style="color:var(--muted)">No prospects in the Youth Academy yet. Scout countries above and sign prospects to your academy!</td></tr>`}
-    </tbody>
-  `;
-}
+          <div class="field">
+            <label for="suggestion-input">Suggestion</label>
+            <textarea id="suggestion-input" required placeholder="Write your suggestion..."></textarea>
+          </div>
 
-function renderMarket() {
-  const search = (document.getElementById("market-search")?.value || "").toLowerCase();
-  const posFilter = document.getElementById("market-pos")?.value || "ALL";
-  const tierFilter = document.getElementById("market-tier")?.value || "ALL";
-  const winOpen = isWindowOpen();
+          <button type="submit" class="btn">Submit Suggestion</button>
+        </form>
 
-  const statusEl = document.getElementById("transfer-status-msg");
-  if (statusEl) {
-    statusEl.textContent = winOpen ? "Transfer Window OPEN (MW 1–4, 19–22 & Pre-Season)" : "Transfer Window CLOSED (Opens MW 19 & Season End)";
-    statusEl.style.color = winOpen ? "var(--green)" : "var(--amber)";
-  }
-
-  const candidates = state.players
-    .filter(p => p.clubId !== "zvx")
-    .filter(p => posFilter === "ALL" || p.pos === posFilter)
-    .filter(p => {
-      if (tierFilter === "ELITE") return p.ovr >= 85;
-      if (tierFilter === "STARTER") return p.ovr >= 78 && p.ovr <= 84;
-      if (tierFilter === "GEM") return p.ovr <= 77;
-      return true;
-    })
-    .filter(p => {
-      const clubName = p.clubId === "FOREIGN" ? p.foreignClub : (state.clubs[p.clubId]?.name || "");
-      return p.name.toLowerCase().includes(search) || clubName.toLowerCase().includes(search);
-    })
-    .sort((a, b) => b.ovr - a.ovr)
-    .slice(0, 60);
-
-  document.getElementById("market-table").innerHTML = `
-    <thead><tr><th>Player</th><th>Pos</th><th>Age</th><th>OVR</th><th>POT</th><th>Club</th><th>Fee</th><th>Action</th></tr></thead>
-    <tbody>
-      ${candidates.map(p => {
-        const clubName = p.clubId === "FOREIGN" ? p.foreignClub : (state.clubs[p.clubId]?.name || "Free");
-        const canAfford = state.budget >= p.value;
-        return `
-          <tr>
-            <td><strong>${p.name}</strong></td>
-            <td><span class="pos-badge pos-${p.pos}">${p.pos}</span></td>
-            <td>${p.age}</td>
-            <td><span class="ovr-pill ${p.ovr >= 86 ? "ovr-elite" : ""}">${p.ovr}</span></td>
-            <td>${p.pot}</td>
-            <td style="color:var(--muted)">${clubName}</td>
-            <td><strong>£${p.value.toFixed(1)}M</strong></td>
-            <td><button class="btn btn-sm" ${!winOpen || !canAfford ? "disabled" : ""} onclick="buyPlayer('${p.id}')">${!canAfford ? "Too Steep" : "Buy"}</button></td>
-          </tr>
-        `;
-      }).join("")}
-    </tbody>
-  `;
-}
-
-function renderFullTable() {
-  const view = document.getElementById("league-view-select").value;
-  const isPl = view === "PL";
-  const sorted = getSortedTable(isPl ? state.plTable : state.chTable);
-  document.getElementById("full-table-title").textContent = isPl ? "Premier League Standings" : "EFL Championship Standings";
-
-  document.getElementById("full-table").innerHTML = `
-    <thead><tr><th>#</th><th>Club</th><th>OVR</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr></thead>
-    <tbody>
-      ${sorted.map((r, idx) => {
-        const pos = idx + 1;
-        const c = state.clubs[r.id];
-        let zoneClass = "";
-        if (isPl) {
-          if (pos <= 4) zoneClass = "zone-ucl";
-          else if (pos <= 6) zoneClass = "zone-uel";
-          else if (pos === 7) zoneClass = "zone-uecl";
-          else if (pos >= 18) zoneClass = "zone-rel";
-        } else {
-          if (pos <= 2) zoneClass = "zone-prom";
-          else if (pos <= 6) zoneClass = "zone-po";
-          else if (pos >= 22) zoneClass = "zone-rel";
-        }
-        const gd = r.gf - r.ga;
-        return `
-          <tr class="${zoneClass} ${c.isUser ? "zavx-row" : ""}">
-            <td>${pos}</td>
-            <td>${c.name}</td>
-            <td>${getTeamRating(c.id)}</td>
-            <td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td>
-            <td>${r.gf}</td><td>${r.ga}</td><td>${gd > 0 ? "+"+gd : gd}</td>
-            <td><strong>${r.pts}</strong></td>
-          </tr>
-        `;
-      }).join("")}
-    </tbody>
-  `;
-
-  document.getElementById("table-legend").innerHTML = isPl
-    ? `<span class="l-ucl">1–4 Champions League</span><span class="l-uel">5–6 Europa League</span><span class="l-uecl">7 Conference League</span><span class="l-rel">18–20 Relegation</span>`
-    : `<span class="l-ucl">1–2 Automatic Promotion</span><span class="l-uel">3–6 Play-Offs</span><span class="l-rel">22–24 Relegation</span>`;
-}
-
-function renderUefa() {
-  const u = state.uefa;
-  const el = document.getElementById("uefa-content");
-  if (!u.comp) {
-    el.innerHTML = `<div class="feed-item">Zavx United are not in a UEFA competition this season. Finish in the top 7 of the Premier League to qualify!</div>`;
-    return;
-  }
-  el.innerHTML = `
-    <div class="fixture-hero" style="margin-bottom:14px;">
-      <div style="font-size:0.8rem;color:var(--muted)">CURRENT COMPETITION</div>
-      <div class="fixture-teams">UEFA ${u.comp.toUpperCase()} — ${u.stage}</div>
-    </div>
-    <div class="match-feed">
-      ${u.matches.length ? u.matches.map(m => `<div class="feed-item highlight">${m}</div>`).join("") : `<div class="feed-item">European fixtures begin on Matchweek 3.</div>`}
-    </div>
-  `;
-}
-
-function renderHistory() {
-  const cab = document.getElementById("trophy-cabinet");
-  cab.innerHTML = state.trophies.length
-    ? state.trophies.map(t => `<div class="pill" style="border-color:var(--amber);color:var(--amber)">🏆 ${t}</div>`).join("")
-    : `<div class="pill" style="color:var(--muted)">No trophies won yet — build Zavx United into champions!</div>`;
-
-  document.getElementById("history-table").innerHTML = `
-    <thead><tr><th>Season</th><th>Division</th><th>Finish</th><th>Points</th><th>Europe</th></tr></thead>
-    <tbody>
-      ${state.history.length
-        ? state.history.map(h => `<tr><td>${h.season}</td><td>${h.league}</td><td><strong>${h.pos}</strong></td><td>${h.pts}</td><td>${h.euro}</td></tr>`).join("")
-        : `<tr><td colspan="5" style="color:var(--muted)">No completed seasons yet.</td></tr>`}
-    </tbody>
-  `;
-}
-
-// CUSTOMIZABLE KEYBINDS MODAL
-function getKeybinds() {
-  if (!state.keybinds) state.keybinds = { ...DEFAULT_KEYBINDS };
-  return { ...DEFAULT_KEYBINDS, ...state.keybinds };
-}
-
-function openKeybindModal() {
-  listeningAction = null;
-  document.getElementById("keybind-status").textContent = "";
-  renderKeybindList();
-  document.getElementById("keybind-modal").classList.remove("hidden");
-}
-
-function closeKeybindModal() {
-  listeningAction = null;
-  document.getElementById("keybind-modal").classList.add("hidden");
-}
-
-function resetKeybinds() {
-  state.keybinds = { ...DEFAULT_KEYBINDS };
-  listeningAction = null;
-  saveState();
-  document.getElementById("keybind-status").textContent = "Restored default accessible keybinds.";
-  renderKeybindList();
-}
-
-function renderKeybindList() {
-  const kb = getKeybinds();
-  const list = document.getElementById("keybind-list");
-  list.innerHTML = Object.keys(DEFAULT_KEYBINDS).map(action => {
-    const isListening = listeningAction === action;
-    return `
-      <div class="bind-row">
-        <span>${KEYBIND_LABELS[action] || action}</span>
-        <button class="btn btn-sm ${isListening ? "btn-gold" : "btn-secondary"}" onclick="armRebind('${action}')">
-          ${isListening ? "Press any key..." : formatCode(kb[action])}
-        </button>
+        <div class="status-ok" id="suggestion-status"></div>
+        <div class="feed" id="suggestions-feed"></div>
       </div>
-    `;
-  }).join("");
-}
+    </section>
+  </main>
 
-function armRebind(action) {
-  listeningAction = action;
-  document.getElementById("keybind-status").textContent = `Listening for new key for: ${KEYBIND_LABELS[action]}...`;
-  renderKeybindList();
-}
+  <script>
+    const SPREAD_URL = "https://zavx-spread.pages.dev/";
+    const SUGGESTION_PASS = "Zizou1";
+    const STORAGE_KEY = "zavx_main_site_v1";
 
-window.addEventListener("keydown", e => {
-  if (!listeningAction) return;
-  e.preventDefault();
-  state.keybinds = getKeybinds();
-  state.keybinds[listeningAction] = e.code;
-  const doneAction = listeningAction;
-  listeningAction = null;
-  saveState();
-  document.getElementById("keybind-status").textContent =
-    `Bound ${KEYBIND_LABELS[doneAction]} to ${formatCode(e.code)}.`;
-  renderKeybindList();
-});
+    let siteData = {
+      theme: "purple",
+      suggestions: []
+    };
+    let suggestionUnlocked = false;
 
-if (!loadState()) {
-  initNewCareer();
-} else {
-  renderAll();
-}
-</script>
+    function loadSiteData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          siteData.theme = parsed.theme === "navy" ? "navy" : "purple";
+          siteData.suggestions = Array.isArray(parsed.suggestions) ? parsed.suggestions : [];
+        }
+      } catch (e) {}
+      applyTheme();
+    }
+
+    function saveSiteData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+    }
+
+    function applyTheme() {
+      const isNavy = siteData.theme === "navy";
+      document.body.classList.toggle("theme-navy", isNavy);
+      document.getElementById("btn-theme-toggle").textContent = isNavy
+        ? "Switch to Zavx Purple / Black"
+        : "Switch to Blue / Navy";
+      document.getElementById("theme-subtitle").textContent = isNavy
+        ? "Blue / Navy Layout"
+        : "Classic Zavx Purple / Black Layout";
+    }
+
+    function toggleTheme() {
+      siteData.theme = siteData.theme === "navy" ? "purple" : "navy";
+      applyTheme();
+      saveSiteData();
+    }
+
+    function switchTab(tabName, btnEl) {
+      const tabs = ["home", "spread", "suggestions"];
+      const navButtons = document.querySelectorAll("#main-nav button");
+      navButtons.forEach((b, idx) => {
+        b.classList.toggle("active", btnEl ? b === btnEl : tabs[idx] === tabName);
+      });
+
+      tabs.forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
+      });
+
+      if (tabName === "suggestions") {
+        syncSuggestionView();
+      }
+    }
+
+    function openTabByName(tabName) {
+      switchTab(tabName, null);
+    }
+
+    function sendViaEmail() {
+      const to = (document.getElementById("email-to").value || "").trim();
+      const subject = (document.getElementById("email-subject").value || "Check out Zavx!").trim();
+      const rawBody = (document.getElementById("email-message").value || "").trim();
+      const body = rawBody.includes(SPREAD_URL) ? rawBody : `${rawBody}\n${SPREAD_URL}`.trim();
+
+      window.location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      document.getElementById("spread-status").textContent = `Opened email app with ${SPREAD_URL}`;
+    }
+
+    function copyShareLink() {
+      const rawBody = (document.getElementById("email-message").value || "").trim();
+      const text = rawBody.includes(SPREAD_URL) ? rawBody : `${rawBody}\n${SPREAD_URL}`.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      document.getElementById("spread-status").textContent = `Copied message and link (${SPREAD_URL}) to clipboard.`;
+    }
+
+    function unlockSuggestionBox(e) {
+      e.preventDefault();
+      const input = document.getElementById("suggestion-password");
+      if (input.value === SUGGESTION_PASS) {
+        suggestionUnlocked = true;
+        input.value = "";
+        document.getElementById("suggestion-error").textContent = "";
+        syncSuggestionView();
+      } else {
+        document.getElementById("suggestion-error").textContent = "Incorrect password.";
+      }
+    }
+
+    function lockSuggestionBox() {
+      suggestionUnlocked = false;
+      syncSuggestionView();
+    }
+
+    function syncSuggestionView() {
+      document.getElementById("suggestion-lock-card").classList.toggle("hidden", suggestionUnlocked);
+      document.getElementById("suggestion-open-card").classList.toggle("hidden", !suggestionUnlocked);
+      if (suggestionUnlocked) {
+        renderSuggestions();
+      }
+    }
+
+    function addSuggestion(e) {
+      e.preventDefault();
+      if (!suggestionUnlocked) return;
+      const author = (document.getElementById("suggestion-name").value || "").trim() || "Anonymous";
+      const text = (document.getElementById("suggestion-input").value || "").trim();
+      if (!text) return;
+
+      siteData.suggestions.unshift({
+        id: "sug_" + Math.random().toString(36).slice(2, 9),
+        author,
+        text,
+        createdAt: new Date().toLocaleDateString()
+      });
+
+      document.getElementById("suggestion-input").value = "";
+      document.getElementById("suggestion-status").textContent = "Suggestion added.";
+      saveSiteData();
+      renderSuggestions();
+    }
+
+    function renderSuggestions() {
+      const container = document.getElementById("suggestions-feed");
+      if (!siteData.suggestions.length) {
+        container.innerHTML = `<div class="feed-item" style="color:var(--muted)">No suggestions yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = siteData.suggestions
+        .map(item => `
+          <div class="feed-item">
+            <strong>${escapeHtml(item.author)}</strong>
+            <span style="color:var(--muted);font-size:0.76rem;">• ${escapeHtml(item.createdAt)}</span>
+            <div style="margin-top:4px;">${escapeHtml(item.text)}</div>
+          </div>
+        `)
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    loadSiteData();
+  </script>
 </body>
 </html>
