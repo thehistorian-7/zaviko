@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zavx Portal | Game Hub</title>
+  <title>Zavx Portal — Home Site Zavx Game Hub</title>
   <style>
     :root {
       --bg-grad: radial-gradient(circle at top right, #2e1065, #120624 52%, #06020c 100%);
@@ -148,53 +148,6 @@
       max-width: 1400px;
       margin: 0 auto;
       width: 100%;
-    }
-
-    /* EMBEDDED VOTE SECTION */
-    .vote-embed-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 22px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-    }
-
-    .vote-embed-header {
-      padding: 10px 16px;
-      background: var(--panel-2);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .vote-embed-title {
-      font-size: 0.92rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .live-badge {
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--btn-grad);
-      color: #fff;
-      letter-spacing: 0.04em;
-    }
-
-    .vote-embed-frame {
-      width: 100%;
-      height: 340px;
-      border: none;
-      display: block;
-      background: #06020c;
     }
 
     .toolbar {
@@ -404,15 +357,12 @@
       <div class="brand-badge">Z</div>
       <div>
         <h1>ZAVX PORTAL</h1>
-        <p>Games Hub • Live Voting • Tabspace</p>
+        <p>Games Hub • Right-Side Tabspace</p>
       </div>
     </div>
 
     <div class="nav-actions">
       <a class="btn btn-sm" href="https://zavxsugg.pages.dev/">Suggestions</a>
-      <button type="button" class="btn btn-secondary btn-sm" onclick="openInTabspace('Zavx Vote', 'https://zavxvt.pages.dev/')">
-        Zavx Vote Tab
-      </button>
       <button type="button" class="btn btn-secondary btn-sm" onclick="openInTabspace('Zavx Manager', 'https://zavxmanager.pages.dev/')">
         Zavx Manager Tab
       </button>
@@ -436,37 +386,6 @@
 
   <div class="workspace">
     <main class="catalog-pane">
-      <!-- EMBEDDED ZAVX VOTE -->
-      <section class="vote-embed-card">
-        <div class="vote-embed-header">
-          <div class="vote-embed-title">
-            <span class="live-badge">LIVE VOTE</span>
-            <span>Zavx Community Poll</span>
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-vote" onclick="toggleVoteBox()">
-              Hide Poll
-            </button>
-            <a
-              class="btn btn-secondary btn-sm"
-              href="https://zavxvt.pages.dev/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open Fullscreen ↗
-            </a>
-          </div>
-        </div>
-        <iframe
-          id="vote-iframe"
-          class="vote-embed-frame"
-          src="https://zavxvt.pages.dev/"
-          title="Zavx Live Voting"
-          loading="lazy"
-        ></iframe>
-      </section>
-
-      <!-- SEARCH & CATEGORY FILTER -->
       <div class="toolbar">
         <input
           type="text"
@@ -478,11 +397,9 @@
         <div class="cat-pills" id="category-pills"></div>
       </div>
 
-      <!-- GAMES GRID -->
       <div class="games-grid" id="games-grid"></div>
     </main>
 
-    <!-- RIGHT-SIDE TABSPACE -->
     <aside class="tabspace" id="tabspace">
       <div class="tabbar" id="tabbar"></div>
       <div class="tab-stage" id="tab-stage">
@@ -531,14 +448,6 @@
       const next = document.body.classList.contains("theme-navy") ? "purple" : "navy";
       localStorage.setItem("zavx_portal_theme", next);
       applySavedTheme();
-    }
-
-    function toggleVoteBox() {
-      const frame = document.getElementById("vote-iframe");
-      const btn = document.getElementById("btn-toggle-vote");
-      const hidden = frame.style.display === "none";
-      frame.style.display = hidden ? "block" : "none";
-      btn.textContent = hidden ? "Hide Poll" : "Show Poll";
     }
 
     function renderCategoryPills() {
