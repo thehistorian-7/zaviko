@@ -3,41 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZAVX Portal — Games &amp; Hub</title>
+  <title>ZAVX PORTAL — Home &amp; Game Hub</title>
   <style>
     :root {
       --bg-grad: radial-gradient(circle at top right, #2e1065, #120624 52%, #06020c 100%);
-      --header-bg: rgba(12, 5, 24, 0.9);
-      --nav-bg: rgba(16, 7, 32, 0.74);
+      --header-bg: rgba(12, 5, 24, 0.92);
       --input-bg: rgba(38, 14, 72, 0.85);
-      --panel: rgba(20, 9, 38, 0.92);
-      --panel-2: rgba(34, 14, 64, 0.76);
+      --panel: rgba(20, 9, 38, 0.94);
+      --panel-2: rgba(34, 14, 64, 0.78);
       --border: rgba(168, 85, 247, 0.28);
       --accent: #a855f7;
       --accent-2: #e879f9;
       --btn-grad: linear-gradient(135deg, #9333ea, #6b21a8);
-      --nav-active-grad: linear-gradient(135deg, #7e22ce, #581c87);
-      --hero-grad: linear-gradient(135deg, rgba(88, 28, 135, 0.45), rgba(15, 6, 29, 0.92));
       --text: #f3e8ff;
       --muted: #b794f4;
-      --green: #34d399;
-      --amber: #fbbf24;
-      --red: #f87171;
     }
 
     body.theme-navy {
       --bg-grad: radial-gradient(circle at top right, #172554, #091326 52%, #040812 100%);
-      --header-bg: rgba(6, 14, 30, 0.92);
-      --nav-bg: rgba(8, 18, 38, 0.78);
+      --header-bg: rgba(6, 14, 30, 0.94);
       --input-bg: rgba(15, 34, 68, 0.88);
-      --panel: rgba(9, 21, 44, 0.94);
-      --panel-2: rgba(15, 34, 68, 0.78);
+      --panel: rgba(9, 21, 44, 0.95);
+      --panel-2: rgba(15, 34, 68, 0.8);
       --border: rgba(59, 130, 246, 0.34);
       --accent: #3b82f6;
       --accent-2: #7dd3fc;
       --btn-grad: linear-gradient(135deg, #2563eb, #1d4ed8);
-      --nav-active-grad: linear-gradient(135deg, #1d4ed8, #1e3a8a);
-      --hero-grad: linear-gradient(135deg, rgba(29, 78, 216, 0.42), rgba(7, 16, 34, 0.92));
       --text: #eff6ff;
       --muted: #93c5fd;
     }
@@ -55,13 +46,14 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
     }
 
     header {
       background: var(--header-bg);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -69,7 +61,7 @@
       gap: 12px;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
 
     .brand {
@@ -79,9 +71,9 @@
     }
 
     .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: var(--btn-grad);
       border: 1px solid var(--accent-2);
       display: flex;
@@ -93,7 +85,7 @@
     }
 
     .brand h1 {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 800;
       background: linear-gradient(90deg, var(--accent-2), var(--accent));
       -webkit-background-clip: text;
@@ -101,192 +93,30 @@
     }
 
     .brand p {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       color: var(--muted);
     }
 
-    nav {
+    .nav-actions {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
-      padding: 12px 24px;
-      background: var(--nav-bg);
-      border-bottom: 1px solid var(--border);
-      align-items: center;
-    }
-
-    nav button,
-    nav a.nav-link {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid transparent;
-      padding: 8px 15px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: 0.18s;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    nav button:hover,
-    nav a.nav-link:hover {
-      color: #fff;
-      background: rgba(148, 163, 184, 0.16);
-    }
-
-    nav button.active {
-      background: var(--nav-active-grad);
-      color: #fff;
-      border-color: var(--accent-2);
-    }
-
-    nav a.nav-link {
-      border-color: var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-    }
-
-    main {
-      max-width: 1240px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 22px;
-      flex: 1;
-    }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-      margin-bottom: 20px;
-    }
-
-    .card h2 {
-      font-size: 1.12rem;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-pill {
-      background: var(--panel-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.16s;
-    }
-
-    .filter-pill:hover,
-    .filter-pill.active {
-      background: var(--btn-grad);
-      color: #fff;
-      border-color: var(--accent-2);
-    }
-
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-      gap: 14px;
-    }
-
-    .game-card {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      transition: transform 0.18s, border-color 0.18s;
-    }
-
-    .game-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent-2);
-    }
-
-    .game-top {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    .game-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 11px;
-      background: var(--hero-grad);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.35rem;
-      flex-shrink: 0;
-    }
-
-    .game-title {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .game-cat {
-      display: inline-block;
-      margin-top: 3px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--accent-2);
-    }
-
-    .game-desc {
-      font-size: 0.82rem;
-      color: var(--muted);
-      line-height: 1.4;
     }
 
     .btn {
       background: var(--btn-grad);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 9px 14px;
-      border-radius: 10px;
+      padding: 8px 13px;
+      border-radius: 9px;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       cursor: pointer;
-      transition: 0.18s;
+      transition: 0.16s;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
     }
 
@@ -301,86 +131,270 @@
     }
 
     .btn-sm {
-      padding: 6px 11px;
-      font-size: 0.78rem;
+      padding: 6px 10px;
+      font-size: 0.76rem;
       border-radius: 8px;
     }
 
-    input[type="text"],
-    input[type="password"],
-    textarea {
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: calc(100vh - 65px);
+    }
+
+    .catalog-pane {
+      flex: 1;
+      padding: 20px;
+      max-width: 1400px;
+      margin: 0 auto;
       width: 100%;
+    }
+
+    /* EMBEDDED VOTE SECTION */
+    .vote-embed-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .vote-embed-header {
+      padding: 10px 16px;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .vote-embed-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--btn-grad);
+      color: #fff;
+      letter-spacing: 0.04em;
+    }
+
+    .vote-embed-frame {
+      width: 100%;
+      height: 340px;
+      border: none;
+      display: block;
+      background: #06020c;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .search-input {
       background: var(--input-bg);
       color: #fff;
       border: 1px solid var(--border);
-      padding: 9px 12px;
-      border-radius: 9px;
-      font-size: 0.88rem;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      min-width: 220px;
       outline: none;
     }
 
-    textarea {
-      min-height: 92px;
-      resize: vertical;
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
-    label {
-      display: block;
-      font-size: 0.78rem;
+    .cat-pill {
+      background: var(--panel-2);
       color: var(--muted);
-      margin-bottom: 5px;
-      font-weight: 600;
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .field {
-      margin-bottom: 12px;
-      max-width: 680px;
+    .cat-pill.active {
+      background: var(--btn-grad);
+      color: #fff;
+      border-color: var(--accent-2);
     }
 
-    .grid-2 {
+    .games-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 14px;
     }
 
-    @media (max-width: 860px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .feed {
+    .game-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 12px;
-      max-height: 360px;
-      overflow-y: auto;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      transition: 0.16s;
     }
 
-    .feed-item {
+    .game-card:hover {
+      border-color: var(--accent-2);
+      transform: translateY(-2px);
+    }
+
+    .game-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .game-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
       background: var(--panel-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .game-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .game-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .game-cat {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .game-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* RIGHT-SIDE TABSPACE */
+    .tabspace {
+      width: 0;
+      overflow: hidden;
+      background: var(--panel);
+      border-left: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      transition: width 0.2s ease;
+    }
+
+    .tabspace.open {
+      width: 520px;
+      max-width: 92vw;
+      border-left-color: var(--border);
+    }
+
+    .tabbar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 10px;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .tab-item {
+      background: var(--panel-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-item.active {
+      background: var(--btn-grad);
+      color: #fff;
+      border-color: var(--accent-2);
+    }
+
+    .tab-close {
+      background: none;
+      border: none;
+      color: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+    }
+
+    .tab-stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tab-toolbar {
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #06030d;
+    }
+
+    .empty-tabspace {
+      padding: 24px;
+      color: var(--muted);
       font-size: 0.86rem;
-      line-height: 1.45;
-    }
-
-    .status-ok {
-      color: var(--green);
-      font-size: 0.85rem;
-      margin-top: 8px;
-    }
-
-    .status-err {
-      color: var(--red);
-      font-size: 0.85rem;
-      margin-top: 8px;
-    }
-
-    .hidden {
-      display: none;
+      line-height: 1.5;
     }
   </style>
 </head>
@@ -390,285 +404,274 @@
       <div class="brand-badge">Z</div>
       <div>
         <h1>ZAVX PORTAL</h1>
-        <p id="theme-subtitle">Classic Zavx Purple / Black Layout</p>
+        <p>Games Hub • Live Voting • Tabspace</p>
       </div>
     </div>
-    <div>
-      <button type="button" class="btn btn-secondary btn-sm" id="btn-theme-toggle" onclick="toggleTheme()">
-        Switch to Blue / Navy
+
+    <div class="nav-actions">
+      <a class="btn btn-sm" href="https://zavxsugg.pages.dev/">Suggestions</a>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="openInTabspace('Zavx Vote', 'https://zavxvt.pages.dev/')">
+        Zavx Vote Tab
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="openInTabspace('Zavx Manager', 'https://zavxmanager.pages.dev/')">
+        Zavx Manager Tab
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="openInTabspace('Zavx AI', 'https://zavxai.pages.dev/')">
+        Zavx AI Tab
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="openInTabspace('Zavx Suggestions', 'https://zavxsugg.pages.dev/')">
+        Suggestions Tab
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="openInTabspace('Zavx Spread', 'https://zavxsp.pages.dev/')">
+        Zavx Spread Tab
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm" id="btn-theme" onclick="toggleTheme()">
+        Blue / Navy
+      </button>
+      <button type="button" class="btn btn-sm" id="btn-toggle-space" onclick="toggleTabspace()">
+        Tabspace
       </button>
     </div>
   </header>
 
-  <nav id="main-nav">
-    <button type="button" class="active" onclick="switchTab('games', this)">Games</button>
-    <button type="button" onclick="switchTab('suggestions', this)">Suggestion Box</button>
-    <a class="nav-link" href="https://zavxsp.pages.dev/" target="_blank" rel="noopener noreferrer">
-      Spread Zavx ↗
-    </a>
-  </nav>
-
-  <main>
-    <!-- GAMES PORTAL TAB -->
-    <section id="tab-games">
-      <div class="card">
-        <h2>
-          <span>Instant-Load Browser Games</span>
-          <span id="game-count-label" style="font-size:0.82rem;color:var(--accent-2)">18 Games</span>
-        </h2>
-
-        <div class="toolbar">
-          <div class="filter-pills" id="category-filters">
-            <button type="button" class="filter-pill active" onclick="setCategory('ALL', this)">All</button>
-            <button type="button" class="filter-pill" onclick="setCategory('FPS & Action', this)">FPS &amp; Action</button>
-            <button type="button" class="filter-pill" onclick="setCategory('Sports', this)">Sports</button>
-            <button type="button" class="filter-pill" onclick="setCategory('Driving & Arcade', this)">Driving &amp; Arcade</button>
-            <button type="button" class="filter-pill" onclick="setCategory('Strategy & Sim', this)">Strategy &amp; Sim</button>
+  <div class="workspace">
+    <main class="catalog-pane">
+      <!-- EMBEDDED ZAVX VOTE -->
+      <section class="vote-embed-card">
+        <div class="vote-embed-header">
+          <div class="vote-embed-title">
+            <span class="live-badge">LIVE VOTE</span>
+            <span>Zavx Community Poll</span>
           </div>
-          <div style="min-width:230px;flex:0 1 280px;">
-            <input type="text" id="game-search" placeholder="Search games..." oninput="renderGames()" />
-          </div>
-        </div>
-
-        <div class="games-grid" id="games-grid"></div>
-      </div>
-    </section>
-
-    <!-- SUGGESTION BOX TAB -->
-    <section id="tab-suggestions" class="hidden">
-      <div class="grid-2">
-        <!-- OPEN SUBMISSION FOR EVERYONE -->
-        <div class="card">
-          <h2>Submit a Suggestion (Open to Everyone)</h2>
-          <p style="font-size:0.86rem;color:var(--muted);margin-bottom:14px;">
-            Got a game request or feature idea? Anyone can drop a suggestion below—no password needed.
-          </p>
-
-          <form onsubmit="submitSuggestion(event)">
-            <div class="field">
-              <label for="suggestion-name">Your Name (Optional)</label>
-              <input type="text" id="suggestion-name" placeholder="Player / Guest" />
-            </div>
-
-            <div class="field">
-              <label for="suggestion-input">Your Suggestion</label>
-              <textarea id="suggestion-input" required placeholder="Suggest a game or feature for Zavx..."></textarea>
-            </div>
-
-            <button type="submit" class="btn">Send Suggestion</button>
-          </form>
-
-          <div class="status-ok" id="suggestion-submit-status"></div>
-        </div>
-
-        <!-- PASSWORD-PROTECTED VIEWER ("Zizou1") -->
-        <div class="card">
-          <h2>
-            <span>All Submitted Suggestions</span>
-            <button type="button" class="btn btn-secondary btn-sm hidden" id="btn-lock-suggestions" onclick="lockSuggestions()">
-              Lock List
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-vote" onclick="toggleVoteBox()">
+              Hide Poll
             </button>
-          </h2>
-
-          <div id="suggestions-locked-view">
-            <p style="font-size:0.86rem;color:var(--muted);margin-bottom:14px;">
-              Viewing all submitted suggestions requires the admin key.
-            </p>
-            <form onsubmit="unlockSuggestions(event)" style="display:flex;flex-wrap:wrap;gap:10px;">
-              <input type="password" id="suggestion-key" required placeholder="Enter key" style="flex:1;min-width:170px;" />
-              <button type="submit" class="btn">View Suggestions</button>
-            </form>
-            <div class="status-err" id="suggestion-key-error"></div>
-          </div>
-
-          <div id="suggestions-unlocked-view" class="hidden">
-            <div class="feed" id="suggestions-feed"></div>
+            <a
+              class="btn btn-secondary btn-sm"
+              href="https://zavxvt.pages.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open Fullscreen ↗
+            </a>
           </div>
         </div>
+        <iframe
+          id="vote-iframe"
+          class="vote-embed-frame"
+          src="https://zavxvt.pages.dev/"
+          title="Zavx Live Voting"
+          loading="lazy"
+        ></iframe>
+      </section>
+
+      <!-- SEARCH & CATEGORY FILTER -->
+      <div class="toolbar">
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="Search games..."
+          oninput="renderGames()"
+        />
+        <div class="cat-pills" id="category-pills"></div>
       </div>
-    </section>
-  </main>
+
+      <!-- GAMES GRID -->
+      <div class="games-grid" id="games-grid"></div>
+    </main>
+
+    <!-- RIGHT-SIDE TABSPACE -->
+    <aside class="tabspace" id="tabspace">
+      <div class="tabbar" id="tabbar"></div>
+      <div class="tab-stage" id="tab-stage">
+        <div class="empty-tabspace">
+          Open a tab from the top bar or launch a game into the right-side tabspace.
+        </div>
+      </div>
+    </aside>
+  </div>
 
   <script>
-    const GAMES = [
-      { title: "ev.io", cat: "FPS & Action", icon: "🔫", desc: "Fast-paced sci-fi browser arena FPS with instant matchmaking.", url: "https://ev.io/" },
-      { title: "ShellShockers", cat: "FPS & Action", icon: "🥚", desc: "Multiplayer egg shooter with custom loadouts and arenas.", url: "https://shellshock.io/" },
-      { title: "RocketLauncherSim", cat: "FPS & Action", icon: "🚀", desc: "Blast targets and test rocket physics in an instant sandbox.", url: "https://rocketlaunchersim.com/" },
-      { title: "Liquid Soccer", cat: "Sports", icon: "⚽", desc: "Arcade physics football with slick dribbling and top-corner finishes.", url: "https://poki.com/en/g/liquid-soccer" },
-      { title: "Retro Bowl", cat: "Sports", icon: "🏈", desc: "Classic pixel gridiron management and arcade passing.", url: "https://retrobowl.me/" },
-      { title: "Basketball Stars", cat: "Sports", icon: "🏀", desc: "1v1 and 2v2 streetball dunks, blocks, and supershots.", url: "https://basketballstars.io/" },
-      { title: "SpeedStar", cat: "Sports", icon: "🏃", desc: "Rhythm-based sprint racing on the track.", url: "https://speedstars.io/" },
-      { title: "Slow Roads", cat: "Driving & Arcade", icon: "🛣️", desc: "Endless procedural scenic driving with zero loading friction.", url: "https://slowroads.io/" },
-      { title: "Pako Highway", cat: "Driving & Arcade", icon: "🏎️", desc: "Weave through traffic and build boost chains at high speed.", url: "https://poki.com/en/g/pako-highway" },
-      { title: "Subway Surfers", cat: "Driving & Arcade", icon: "🛹", desc: "Dodge trains, collect coins, and dash down the tracks.", url: "https://texasearlystatehood-gcc.blxcksoul111.workers.dev/" },
-      { title: "Flappy Bird", cat: "Driving & Arcade", icon: "🐤", desc: "One-tap precision flight through tight pipe gaps.", url: "https://flappybird.io/" },
-      { title: "Classic Snake", cat: "Driving & Arcade", icon: "🐍", desc: "Retro arcade grid survival—eat and grow without crashing.", url: "https://playsnake.org/" },
-      { title: "Bounce", cat: "Driving & Arcade", icon: "🔴", desc: "Classic platforming physics through rings and spikes.", url: "https://bounceclassic.com/" },
-      { title: "OpenFront", cat: "Strategy & Sim", icon: "🗺️", desc: "Real-time territory expansion and multiplayer map conquest.", url: "https://openfront.io/" },
-      { title: "Cookie Clicker", cat: "Strategy & Sim", icon: "🍪", desc: "Build an automated bakery empire from a single click.", url: "https://orteil.dashnet.org/cookieclicker/" },
-      { title: "Little Alchemy 2", cat: "Strategy & Sim", icon: "⚗️", desc: "Combine elements from scratch to discover hundreds of items.", url: "https://littlealchemy2.com/" },
-      { title: "Zavx AI", cat: "Strategy & Sim", icon: "🤖", desc: "Custom AI assistant portal powered by Zavx.", url: "https://zavxai.pages.dev/" },
-      { title: "Spread Zavx", cat: "Strategy & Sim", icon: "📨", desc: "Create and send your own custom Zavx invite page.", url: "https://zavx-spread.pages.dev/" }
+    const DEFAULT_LOGO = "";
+
+    const games = [
+      { name: 'Zavx Footy Manager', category: 'Sports', logo: DEFAULT_LOGO, fallback: '⚽', url: 'https://zavxmanager.pages.dev/' },
+      { name: 'Cookie Clicker', category: 'Arcade', logo: DEFAULT_LOGO, fallback: '🍪', url: 'https://texasearlystatehood-mexicorule.blxcksoul111.workers.dev/' },
+      { name: 'Slow Roads', category: 'Driving', logo: DEFAULT_LOGO, fallback: '🚗', url: 'https://texasearlystatehood-cordovarebellion.blxcksoul111.workers.dev/' },
+      { name: 'Alchemy 2', category: 'Simulation', logo: DEFAULT_LOGO, fallback: '🧪', url: 'https://texasearlystatehood-santafe.blxcksoul111.workers.dev/' },
+      { name: 'ShellShockers', category: 'FPS', logo: DEFAULT_LOGO, fallback: '🥚', url: 'https://texasearlystatehood-santanna.blxcksoul111.workers.dev/' },
+      { name: 'Classic Snake', category: 'Arcade', logo: DEFAULT_LOGO, fallback: '🐍', url: 'https://slyth.kabyik.dev/' },
+      { name: 'Subway Surfers', category: 'Runner/Platformer', logo: DEFAULT_LOGO, fallback: '🛹', url: 'https://texasearlystatehood-gcc.blxcksoul111.workers.dev/' },
+      { name: 'Bounce', category: 'Runner/Platformer', logo: DEFAULT_LOGO, fallback: '⚽', url: 'https://texasearlystatehood-ma.blxcksoul111.workers.dev/' },
+      { name: 'Basketball Stars', category: 'Sports', logo: DEFAULT_LOGO, fallback: '🏀', url: 'https://texasearlystatehood-houston.blxcksoul111.workers.dev/' },
+      { name: 'Pako Highway', category: 'Driving', logo: DEFAULT_LOGO, fallback: '🏎️', url: 'https://texasearlystatehood-haden-ed.blxcksoul111.workers.dev/' },
+      { name: 'Retro Bowl', category: 'Sports', logo: DEFAULT_LOGO, fallback: '🏈', url: 'https://texasearlystatehood-mire-lamar.blxcksoul111.workers.dev/' },
+      { name: 'Flappy Bird', category: 'Arcade', logo: DEFAULT_LOGO, fallback: '🐦', url: 'https://texasearlystatehood-loren-zavala.blxcksoul111.workers.dev/' },
+      { name: 'Sci-Fi Shooter', category: 'FPS', logo: DEFAULT_LOGO, fallback: '🚀', url: 'https://texasearlystatehood-an-jones.blxcksoul111.workers.dev/' },
+      { name: 'FPS Shooter', category: 'FPS', logo: DEFAULT_LOGO, fallback: '🎯', url: 'https://texasearlystatehood-ed-burl.blxcksoul111.workers.dev/' },
+      { name: 'RocketLauncherSim', category: 'Simulation', logo: DEFAULT_LOGO, fallback: '🛰️', url: 'https://texasearlystatehood-tejanos.blxcksoul111.workers.dev/' },
+      { name: 'OpenFront', category: 'Strategy', logo: DEFAULT_LOGO, fallback: '🗺️', url: 'https://texasearlystatehood-natives.blxcksoul111.workers.dev/' },
+      { name: 'SpeedStar', category: 'Runner/Platformer', logo: DEFAULT_LOGO, fallback: '⚡', url: 'https://texasearlystatehood-black.blxcksoul111.workers.dev/' },
+      { name: 'Liquid Soccer', category: 'Sports', logo: DEFAULT_LOGO, fallback: '⚽', url: 'https://texasearlystatehood-capital.blxcksoul111.workers.dev/' }
     ];
 
-    const VIEW_KEY = "Zizou1";
-    const STORAGE_KEY = "zavx_portal_state_v1";
+    let selectedCategory = "All";
+    let tabs = [];
+    let activeTabId = null;
 
-    let portalState = {
-      theme: "purple",
-      suggestions: []
-    };
-    let activeCategory = "ALL";
-    let suggestionsUnlocked = false;
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          portalState.theme = parsed.theme === "navy" ? "navy" : "purple";
-          portalState.suggestions = Array.isArray(parsed.suggestions) ? parsed.suggestions : [];
-        }
-      } catch (e) {}
-      applyTheme();
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(portalState));
-    }
-
-    function applyTheme() {
-      const isNavy = portalState.theme === "navy";
+    function applySavedTheme() {
+      const isNavy = localStorage.getItem("zavx_portal_theme") === "navy";
       document.body.classList.toggle("theme-navy", isNavy);
-      document.getElementById("btn-theme-toggle").textContent = isNavy
-        ? "Switch to Zavx Purple / Black"
-        : "Switch to Blue / Navy";
-      document.getElementById("theme-subtitle").textContent = isNavy
-        ? "Blue / Navy Layout"
-        : "Classic Zavx Purple / Black Layout";
+      document.getElementById("btn-theme").textContent = isNavy ? "Purple / Black" : "Blue / Navy";
     }
 
     function toggleTheme() {
-      portalState.theme = portalState.theme === "navy" ? "purple" : "navy";
-      applyTheme();
-      saveState();
+      const next = document.body.classList.contains("theme-navy") ? "purple" : "navy";
+      localStorage.setItem("zavx_portal_theme", next);
+      applySavedTheme();
     }
 
-    function switchTab(tabName, btnEl) {
-      document.querySelectorAll("#main-nav button").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-
-      document.getElementById("tab-games").classList.toggle("hidden", tabName !== "games");
-      document.getElementById("tab-suggestions").classList.toggle("hidden", tabName !== "suggestions");
-
-      if (tabName === "suggestions") {
-        syncSuggestionsView();
-      }
+    function toggleVoteBox() {
+      const frame = document.getElementById("vote-iframe");
+      const btn = document.getElementById("btn-toggle-vote");
+      const hidden = frame.style.display === "none";
+      frame.style.display = hidden ? "block" : "none";
+      btn.textContent = hidden ? "Hide Poll" : "Show Poll";
     }
 
-    function setCategory(category, btnEl) {
-      activeCategory = category;
-      document.querySelectorAll("#category-filters .filter-pill").forEach(p => p.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
+    function renderCategoryPills() {
+      const categories = ["All", ...new Set(games.map(g => g.category))];
+      const container = document.getElementById("category-pills");
+      container.innerHTML = categories.map(cat => `
+        <button
+          type="button"
+          class="cat-pill ${selectedCategory === cat ? "active" : ""}"
+          onclick="selectCategory('${escapeAttr(cat)}')"
+        >${escapeHtml(cat)}</button>
+      `).join("");
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategoryPills();
       renderGames();
     }
 
     function renderGames() {
-      const query = (document.getElementById("game-search").value || "").trim().toLowerCase();
-      const filtered = GAMES.filter(g => {
-        const matchesCat = activeCategory === "ALL" || g.cat === activeCategory;
-        const matchesQuery = !query || g.title.toLowerCase().includes(query) || g.desc.toLowerCase().includes(query);
-        return matchesCat && matchesQuery;
+      const query = (document.getElementById("search-input").value || "").trim().toLowerCase();
+      const grid = document.getElementById("games-grid");
+
+      const filtered = games.filter(g => {
+        const matchesCat = selectedCategory === "All" || g.category === selectedCategory;
+        const matchesSearch = !query || g.name.toLowerCase().includes(query) || g.category.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
       });
 
-      document.getElementById("game-count-label").textContent = `${filtered.length} Game${filtered.length === 1 ? "" : "s"}`;
+      grid.innerHTML = filtered.map(game => {
+        const iconHtml = game.logo
+          ? `<img src="${escapeAttr(game.logo)}" alt="${escapeAttr(game.name)}" />`
+          : escapeHtml(game.fallback || "🎮");
 
-      const grid = document.getElementById("games-grid");
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="feed-item" style="grid-column:1/-1;color:var(--muted)">No games matched your filter.</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(g => `
-        <div class="game-card">
-          <div>
+        return `
+          <div class="game-card">
             <div class="game-top">
-              <div class="game-icon">${g.icon}</div>
+              <div class="game-icon">${iconHtml}</div>
               <div>
-                <div class="game-title">${escapeHtml(g.title)}</div>
-                <span class="game-cat">${escapeHtml(g.cat)}</span>
+                <div class="game-title">${escapeHtml(game.name)}</div>
+                <div class="game-cat">${escapeHtml(game.category)}</div>
               </div>
             </div>
-            <p class="game-desc" style="margin-top:10px;">${escapeHtml(g.desc)}</p>
+            <div class="game-actions">
+              <button
+                type="button"
+                class="btn btn-sm"
+                onclick="openInTabspace('${escapeAttr(game.name)}', '${escapeAttr(game.url)}')"
+              >
+                Open Tab
+              </button>
+              <a
+                class="btn btn-secondary btn-sm"
+                href="${escapeAttr(game.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                New Tab ↗
+              </a>
+            </div>
           </div>
-          <a class="btn" href="${escapeHtml(g.url)}" target="_blank" rel="noopener noreferrer">Play Now ↗</a>
+        `;
+      }).join("");
+    }
+
+    function toggleTabspace(forceOpen) {
+      const space = document.getElementById("tabspace");
+      const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !space.classList.contains("open");
+      space.classList.toggle("open", shouldOpen);
+    }
+
+    function openInTabspace(title, url) {
+      toggleTabspace(true);
+      const existing = tabs.find(t => t.url === url);
+      if (existing) {
+        activeTabId = existing.id;
+      } else {
+        const id = "tab_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+        tabs.push({ id, title, url });
+        activeTabId = id;
+      }
+      renderTabspace();
+    }
+
+    function closeTab(id, event) {
+      if (event) event.stopPropagation();
+      tabs = tabs.filter(t => t.id !== id);
+      if (activeTabId === id) {
+        activeTabId = tabs.length ? tabs[tabs.length - 1].id : null;
+      }
+      renderTabspace();
+      if (!tabs.length) toggleTabspace(false);
+    }
+
+    function renderTabspace() {
+      const tabbar = document.getElementById("tabbar");
+      const stage = document.getElementById("tab-stage");
+
+      tabbar.innerHTML = tabs.map(tab => `
+        <div
+          class="tab-item ${tab.id === activeTabId ? "active" : ""}"
+          onclick="activeTabId='${tab.id}'; renderTabspace();"
+        >
+          <span>${escapeHtml(tab.title)}</span>
+          <button
+            type="button"
+            class="tab-close"
+            title="Close tab"
+            onclick="closeTab('${tab.id}', event)"
+          >×</button>
         </div>
       `).join("");
-    }
 
-    function submitSuggestion(e) {
-      e.preventDefault();
-      const author = (document.getElementById("suggestion-name").value || "").trim() || "Anonymous";
-      const text = (document.getElementById("suggestion-input").value || "").trim();
-      if (!text) return;
-
-      portalState.suggestions.unshift({
-        id: "sug_" + Math.random().toString(36).slice(2, 9),
-        author,
-        text,
-        createdAt: new Date().toLocaleDateString()
-      });
-
-      document.getElementById("suggestion-input").value = "";
-      document.getElementById("suggestion-submit-status").textContent = "Suggestion submitted! Thank you.";
-      saveState();
-
-      if (suggestionsUnlocked) {
-        renderSuggestionsList();
-      }
-    }
-
-    function unlockSuggestions(e) {
-      e.preventDefault();
-      const input = document.getElementById("suggestion-key");
-      if (input.value === VIEW_KEY) {
-        suggestionsUnlocked = true;
-        input.value = "";
-        document.getElementById("suggestion-key-error").textContent = "";
-        syncSuggestionsView();
-      } else {
-        document.getElementById("suggestion-key-error").textContent = "Incorrect key.";
-      }
-    }
-
-    function lockSuggestions() {
-      suggestionsUnlocked = false;
-      syncSuggestionsView();
-    }
-
-    function syncSuggestionsView() {
-      document.getElementById("suggestions-locked-view").classList.toggle("hidden", suggestionsUnlocked);
-      document.getElementById("suggestions-unlocked-view").classList.toggle("hidden", !suggestionsUnlocked);
-      document.getElementById("btn-lock-suggestions").classList.toggle("hidden", !suggestionsUnlocked);
-      if (suggestionsUnlocked) {
-        renderSuggestionsList();
-      }
-    }
-
-    function renderSuggestionsList() {
-      const feed = document.getElementById("suggestions-feed");
-      if (!portalState.suggestions.length) {
-        feed.innerHTML = `<div class="feed-item" style="color:var(--muted)">No suggestions submitted yet.</div>`;
+      const current = tabs.find(t => t.id === activeTabId);
+      if (!current) {
+        stage.innerHTML = `
+          <div class="empty-tabspace">
+            Open a tab from the top bar or launch a game into the right-side tabspace.
+          </div>
+        `;
         return;
       }
 
-      feed.innerHTML = portalState.suggestions.map(s => `
-        <div class="feed-item">
-          <strong>${escapeHtml(s.author)}</strong>
-          <span style="color:var(--muted);font-size:0.76rem;">• ${escapeHtml(s.createdAt)}</span>
-          <div style="margin-top:4px;">${escapeHtml(s.text)}</div>
+      stage.innerHTML = `
+        <div class="tab-toolbar">
+          <span>${escapeHtml(current.url)}</span>
+          <a href="${escapeAttr(current.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-2);text-decoration:none;font-weight:700;">
+            Pop Out ↗
+          </a>
         </div>
-      `).join("");
+        <iframe class="tab-frame" src="${escapeAttr(current.url)}" title="${escapeAttr(current.title)}"></iframe>
+      `;
     }
 
     function escapeHtml(str) {
@@ -679,7 +682,12 @@
         .replace(/"/g, "&quot;");
     }
 
-    loadState();
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    applySavedTheme();
+    renderCategoryPills();
     renderGames();
   </script>
 </body>
