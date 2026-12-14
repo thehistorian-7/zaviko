@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZAVX PORTAL — Home &amp; Game Hub</title>
+  <title>Zaxv Portal | Home Site - Zavx Game Hub</title>
   <style>
     :root {
       --bg-grad: radial-gradient(circle at top right, #2e1065, #120624 52%, #06020c 100%);
@@ -148,6 +148,152 @@
       max-width: 1400px;
       margin: 0 auto;
       width: 100%;
+    }
+
+    /* TOP ZAVX ORIGINALS ROW + SIDEBAR */
+    .zavx-top-strip {
+      display: grid;
+      grid-template-columns: 245px 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      .zavx-top-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .zavx-sidebar-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .zavx-sidebar-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--accent-2);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .zavx-sidebar-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .zavx-quick-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .zavx-quick-link {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.14s;
+    }
+
+    .zavx-quick-link:hover {
+      border-color: var(--accent-2);
+      background: var(--btn-grad);
+      color: #fff;
+    }
+
+    .zavx-row-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .zavx-row-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .zavx-row-label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .zavx-pill-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--btn-grad);
+      color: #fff;
+    }
+
+    .zavx-originals-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .zavx-featured-card {
+      min-width: 195px;
+      flex: 1 0 195px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: 0.15s;
+    }
+
+    .zavx-featured-card:hover {
+      border-color: var(--accent-2);
+      transform: translateY(-2px);
+    }
+
+    .section-heading-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-heading {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--muted);
     }
 
     .toolbar {
@@ -357,7 +503,7 @@
       <div class="brand-badge">Z</div>
       <div>
         <h1>ZAVX PORTAL</h1>
-        <p>Games Hub • Right-Side Tabspace</p>
+        <p>Zavx Originals • Games Hub • Right-Side Tabspace</p>
       </div>
     </div>
 
@@ -368,6 +514,12 @@
       </button>
       <button type="button" class="btn btn-secondary btn-sm" onclick="openInTabspace('Zavx AI', 'https://zavxai.pages.dev/')">
         Zavx AI Tab
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="openInTabspace('Zavx Tripper', 'https://zavxtrip-fall.pages.dev/')">
+        Zavx Tripper Tab
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="openInTabspace('Zavx Doll', 'https://zavxdoll.pages.dev/')">
+        Zavx Doll Tab
       </button>
       <button type="button" class="btn btn-secondary btn-sm" onclick="openInTabspace('Zavx Suggestions', 'https://zavxsugg.pages.dev/')">
         Suggestions Tab
@@ -386,6 +538,51 @@
 
   <div class="workspace">
     <main class="catalog-pane">
+      <!-- SEPARATE TOP ZAVX SIDEBAR + ROW -->
+      <section class="zavx-top-strip" aria-label="Zavx Originals">
+        <aside class="zavx-sidebar-box">
+          <div>
+            <div class="zavx-sidebar-title">Zavx Sidebar</div>
+            <p class="zavx-sidebar-sub">
+              Instant access to Zavx apps &amp; physics games in Tabspace.
+            </p>
+          </div>
+          <div class="zavx-quick-stack">
+            <button type="button" class="zavx-quick-link" onclick="openInTabspace('Zavx Footy Manager', 'https://zavxmanager.pages.dev/')">
+              <span>⚽ Zavx Manager</span>
+              <span>Tab ▸</span>
+            </button>
+            <button type="button" class="zavx-quick-link" onclick="openInTabspace('Zavx AI', 'https://zavxai.pages.dev/')">
+              <span>🤖 Zavx AI</span>
+              <span>Tab ▸</span>
+            </button>
+            <button type="button" class="zavx-quick-link" onclick="openInTabspace('Zavx Tripper', 'https://zavxtrip-fall.pages.dev/')">
+              <span>🪤 Zavx Tripper</span>
+              <span>Tab ▸</span>
+            </button>
+            <button type="button" class="zavx-quick-link" onclick="openInTabspace('Zavx Doll', 'https://zavxdoll.pages.dev/')">
+              <span>🪆 Zavx Doll</span>
+              <span>Tab ▸</span>
+            </button>
+          </div>
+        </aside>
+
+        <div class="zavx-row-panel">
+          <div class="zavx-row-header">
+            <div class="zavx-row-label">
+              <span>Zavx Originals &amp; Tools</span>
+              <span class="zavx-pill-tag">QUICK ACCESS ROW</span>
+            </div>
+            <span style="font-size:0.75rem;color:var(--muted);">Separate from external games below</span>
+          </div>
+          <div class="zavx-originals-row" id="zavx-originals-row"></div>
+        </div>
+      </section>
+
+      <div class="section-heading-row">
+        <h2 class="section-heading">All Games &amp; External Catalog</h2>
+      </div>
+
       <div class="toolbar">
         <input
           type="text"
@@ -413,8 +610,18 @@
   <script>
     const DEFAULT_LOGO = "";
 
+    const zavxOriginals = [
+      { name: 'Zavx Footy Manager', category: 'Sports', logo: DEFAULT_LOGO, fallback: '⚽', url: 'https://zavxmanager.pages.dev/' },
+      { name: 'Zavx AI', category: 'Tools', logo: DEFAULT_LOGO, fallback: '🤖', url: 'https://zavxai.pages.dev/' },
+      { name: 'Zavx Tripper', category: 'Simulation', logo: DEFAULT_LOGO, fallback: '🪤', url: 'https://zavxtrip-fall.pages.dev/' },
+      { name: 'Zavx Doll', category: 'Simulation', logo: DEFAULT_LOGO, fallback: '🪆', url: 'https://zavxdoll.pages.dev/' },
+      { name: 'Zavx Suggestions', category: 'Tools', logo: DEFAULT_LOGO, fallback: '💡', url: 'https://zavxsugg.pages.dev/' },
+      { name: 'Zavx Spread', category: 'Tools', logo: DEFAULT_LOGO, fallback: '📊', url: 'https://zavxsp.pages.dev/' }
+    ];
+
     const games = [
       { name: 'Zavx Footy Manager', category: 'Sports', logo: DEFAULT_LOGO, fallback: '⚽', url: 'https://zavxmanager.pages.dev/' },
+      { name: 'Zavx Tripper', category: 'Simulation', logo: DEFAULT_LOGO, fallback: '🪤', url: 'https://zavxtrip-fall.pages.dev/' },
       { name: 'Zavx Doll', category: 'Simulation', logo: DEFAULT_LOGO, fallback: '🪆', url: 'https://zavxdoll.pages.dev/' },
       { name: 'Cookie Clicker', category: 'Arcade', logo: DEFAULT_LOGO, fallback: '🍪', url: 'https://texasearlystatehood-mexicorule.blxcksoul111.workers.dev/' },
       { name: 'Slow Roads', category: 'Driving', logo: DEFAULT_LOGO, fallback: '🚗', url: 'https://texasearlystatehood-cordovarebellion.blxcksoul111.workers.dev/' },
@@ -449,6 +656,44 @@
       const next = document.body.classList.contains("theme-navy") ? "purple" : "navy";
       localStorage.setItem("zavx_portal_theme", next);
       applySavedTheme();
+    }
+
+    function renderZavxRow() {
+      const row = document.getElementById("zavx-originals-row");
+      row.innerHTML = zavxOriginals.map(item => {
+        const iconHtml = item.logo
+          ? `<img src="${escapeAttr(item.logo)}" alt="${escapeAttr(item.name)}" />`
+          : escapeHtml(item.fallback || "⚡");
+
+        return `
+          <div class="zavx-featured-card">
+            <div class="game-top">
+              <div class="game-icon">${iconHtml}</div>
+              <div>
+                <div class="game-title">${escapeHtml(item.name)}</div>
+                <div class="game-cat">${escapeHtml(item.category)}</div>
+              </div>
+            </div>
+            <div class="game-actions">
+              <button
+                type="button"
+                class="btn btn-sm"
+                onclick="openInTabspace('${escapeAttr(item.name)}', '${escapeAttr(item.url)}')"
+              >
+                Open Tab
+              </button>
+              <a
+                class="btn btn-secondary btn-sm"
+                href="${escapeAttr(item.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Pop Out ↗
+              </a>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     function renderCategoryPills() {
@@ -597,6 +842,7 @@
     }
 
     applySavedTheme();
+    renderZavxRow();
     renderCategoryPills();
     renderGames();
   </script>
