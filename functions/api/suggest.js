@@ -39,7 +39,7 @@ export async function onRequestGet(context) {
 
 export async function onRequestDelete(context) {
   const url = new URL(context.request.url);
-  if (url.searchParams.get("key") !== "Zizou1") {
+  if (url.searchParams.get("key") !== "Prime123") {
     return new Response("Unauthorized", { status: 401 });
   }
   const id = url.searchParams.get("id");
