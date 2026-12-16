@@ -3,28 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zaxv Portal | Home Site - Zavx Game Hub</title>
+  <title>ZAVX PORTAL — Home &amp; Game Hub</title>
   <style>
     :root {
       --bg-grad: radial-gradient(circle at top right, #2e1065, #120624 52%, #06020c 100%);
-      --header-bg: rgba(12, 5, 24, 0.92);
+      --header-bg: rgba(12, 5, 24, 0.94);
       --input-bg: rgba(38, 14, 72, 0.85);
-      --panel: rgba(20, 9, 38, 0.94);
-      --panel-2: rgba(34, 14, 64, 0.78);
+      --panel: rgba(20, 9, 38, 0.95);
+      --panel-2: rgba(34, 14, 64, 0.8);
       --border: rgba(168, 85, 247, 0.28);
       --accent: #a855f7;
       --accent-2: #e879f9;
       --btn-grad: linear-gradient(135deg, #9333ea, #6b21a8);
       --text: #f3e8ff;
       --muted: #b794f4;
+      --ok: #34d399;
+      --err: #f87171;
     }
 
     body.theme-navy {
       --bg-grad: radial-gradient(circle at top right, #172554, #091326 52%, #040812 100%);
-      --header-bg: rgba(6, 14, 30, 0.94);
+      --header-bg: rgba(6, 14, 30, 0.95);
       --input-bg: rgba(15, 34, 68, 0.88);
-      --panel: rgba(9, 21, 44, 0.95);
-      --panel-2: rgba(15, 34, 68, 0.8);
+      --panel: rgba(9, 21, 44, 0.96);
+      --panel-2: rgba(15, 34, 68, 0.82);
       --border: rgba(59, 130, 246, 0.34);
       --accent: #3b82f6;
       --accent-2: #7dd3fc;
@@ -53,10 +55,8 @@
       background: var(--header-bg);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
+      padding: 10px 16px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
       gap: 12px;
       position: sticky;
@@ -67,57 +67,100 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background: var(--btn-grad);
       border: 1px solid var(--accent-2);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: #fff;
     }
 
     .brand h1 {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 800;
       background: linear-gradient(90deg, var(--accent-2), var(--accent));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      line-height: 1.15;
     }
 
     .brand p {
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       color: var(--muted);
+    }
+
+    .topbar-scroller-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .scroll-arrow {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 28px;
+      height: 32px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scroll-arrow:hover {
+      border-color: var(--accent-2);
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding: 3px 2px;
+      flex: 1;
+      white-space: nowrap;
+    }
+
+    .nav-actions::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    .nav-actions::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
     }
 
     .btn {
       background: var(--btn-grad);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 8px 13px;
+      padding: 7px 12px;
       border-radius: 9px;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
-      transition: 0.16s;
+      transition: 0.15s;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     .btn:hover {
@@ -131,31 +174,32 @@
     }
 
     .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.76rem;
+      padding: 5px 10px;
+      font-size: 0.75rem;
       border-radius: 8px;
     }
 
     .workspace {
       display: flex;
       flex: 1;
-      min-height: calc(100vh - 65px);
+      min-height: calc(100vh - 58px);
+      width: 100%;
     }
 
     .catalog-pane {
       flex: 1;
-      padding: 20px;
+      min-width: 0;
+      padding: 18px 20px 28px;
       max-width: 1400px;
       margin: 0 auto;
       width: 100%;
     }
 
-    /* TOP ZAVX ORIGINALS ROW + SIDEBAR */
     .zavx-top-strip {
       display: grid;
-      grid-template-columns: 245px 1fr;
+      grid-template-columns: 240px 1fr;
       gap: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       align-items: stretch;
     }
 
@@ -178,15 +222,15 @@
     }
 
     .zavx-sidebar-title {
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       font-weight: 800;
       color: var(--accent-2);
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
     }
 
     .zavx-sidebar-sub {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--muted);
       line-height: 1.4;
     }
@@ -203,7 +247,7 @@
       color: var(--text);
       border-radius: 8px;
       padding: 7px 10px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       text-align: left;
       cursor: pointer;
@@ -228,6 +272,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      min-width: 0;
     }
 
     .zavx-row-header {
@@ -263,8 +308,8 @@
     }
 
     .zavx-featured-card {
-      min-width: 195px;
-      flex: 1 0 195px;
+      min-width: 196px;
+      flex: 1 0 196px;
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -281,19 +326,11 @@
       transform: translateY(-2px);
     }
 
-    .section-heading-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
     .section-heading {
       font-size: 0.96rem;
       font-weight: 800;
       color: var(--muted);
+      margin-bottom: 10px;
     }
 
     .toolbar {
@@ -302,7 +339,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .search-input {
@@ -403,11 +440,13 @@
     .game-actions {
       display: flex;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
-    /* RIGHT-SIDE TABSPACE */
+    /* RIGHT-SIDE TABSPACE PANE */
     .tabspace {
       width: 0;
+      flex-shrink: 0;
       overflow: hidden;
       background: var(--panel);
       border-left: 1px solid transparent;
@@ -468,10 +507,11 @@
       position: relative;
       display: flex;
       flex-direction: column;
+      min-height: 0;
     }
 
     .tab-toolbar {
-      padding: 6px 10px;
+      padding: 7px 10px;
       font-size: 0.74rem;
       color: var(--muted);
       background: var(--panel-2);
@@ -487,6 +527,7 @@
       width: 100%;
       border: none;
       background: #06030d;
+      min-height: 480px;
     }
 
     .empty-tabspace {
@@ -494,6 +535,67 @@
       color: var(--muted);
       font-size: 0.86rem;
       line-height: 1.5;
+    }
+
+    /* ACCESS KEY MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 2, 10, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .modal-card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .modal-input {
+      width: 100%;
+      background: var(--input-bg);
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .modal-msg-ok {
+      color: var(--ok);
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-msg-err {
+      color: var(--err);
+      font-size: 0.78rem;
+      margin-bottom: 10px;
     }
   </style>
 </head>
@@ -503,66 +605,74 @@
       <div class="brand-badge">Z</div>
       <div>
         <h1>ZAVX PORTAL</h1>
-        <p>Zavx Originals • Games Hub • Right-Side Tabspace</p>
+        <p>Zavx Hub • Right Tabspace</p>
       </div>
     </div>
 
-    <div class="nav-actions">
-      <a class="btn btn-sm" href="https://zavxsugg.pages.dev/">Suggestions</a>
-      <button type="button" class="btn btn-secondary btn-sm" onclick="openInTabspace('Zavx Manager', 'https://zavxmanager.pages.dev/')">
-        Zavx Manager Tab
-      </button>
-      <button type="button" class="btn btn-secondary btn-sm" onclick="openInTabspace('Zavx AI', 'https://zavxai.pages.dev/')">
-        Zavx AI Tab
-      </button>
-      <button type="button" class="btn btn-secondary btn-sm" onclick="openInTabspace('Zavx Tripper', 'https://zavxtrip-fall.pages.dev/')">
-        Zavx Tripper Tab
-      </button>
-      <button type="button" class="btn btn-secondary btn-sm" onclick="openInTabspace('Zavx Doll', 'https://zavxdoll.pages.dev/')">
-        Zavx Doll Tab
-      </button>
-      <button type="button" class="btn btn-secondary btn-sm" onclick="openInTabspace('Zavx Suggestions', 'https://zavxsugg.pages.dev/')">
-        Suggestions Tab
-      </button>
-      <button type="button" class="btn btn-secondary btn-sm" onclick="openInTabspace('Zavx Spread', 'https://zavxsp.pages.dev/')">
-        Zavx Spread Tab
-      </button>
-      <button type="button" class="btn btn-secondary btn-sm" id="btn-theme" onclick="toggleTheme()">
-        Blue / Navy
-      </button>
-      <button type="button" class="btn btn-sm" id="btn-toggle-space" onclick="toggleTabspace()">
-        Tabspace
-      </button>
+    <div class="topbar-scroller-wrap">
+      <button type="button" class="scroll-arrow" title="Scroll left" onclick="scrollTopBar(-220)">‹</button>
+      <nav class="nav-actions" id="topbar-nav" aria-label="Zavx Games and Features">
+        <button type="button" class="btn btn-sm" onclick="openInTabspace('Zavx Footy Manager', 'https://zavxmanager.pages.dev/')">
+          ⚽ Zavx Manager
+        </button>
+        <button type="button" class="btn btn-sm" onclick="openInTabspace('Zavx Tripper', 'https://zavxtrip-fall.pages.dev/')">
+          🪤 Zavx Tripper
+        </button>
+        <button type="button" class="btn btn-sm" onclick="openInTabspace('Zavx Doll', 'https://zavxdoll.pages.dev/')">
+          🪆 Zavx Doll
+        </button>
+        <button type="button" class="btn btn-sm" onclick="openInTabspace('Zavx AI', 'https://zavxai.pages.dev/')">
+          🤖 Zavx AI
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="openInTabspace('Zavx Suggestions', 'https://zavxsugg.pages.dev/')">
+          💡 Suggestions
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="openInTabspace('Zavx Spread', 'https://zavxsp.pages.dev/')">
+          📊 Zavx Spread
+        </button>
+        <a class="btn btn-secondary btn-sm" href="https://zavxsugg.pages.dev/" target="_blank" rel="noopener noreferrer">
+          Suggestions Pop Out ↗
+        </a>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-key" onclick="openKeyModal()">
+          🔑 Key Lock
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-theme" onclick="toggleTheme()">
+          Blue / Navy
+        </button>
+        <button type="button" class="btn btn-sm" id="btn-toggle-space" onclick="toggleTabspace()">
+          Right Tabspace
+        </button>
+      </nav>
+      <button type="button" class="scroll-arrow" title="Scroll right" onclick="scrollTopBar(220)">›</button>
     </div>
   </header>
 
   <div class="workspace">
     <main class="catalog-pane">
-      <!-- SEPARATE TOP ZAVX SIDEBAR + ROW -->
       <section class="zavx-top-strip" aria-label="Zavx Originals">
         <aside class="zavx-sidebar-box">
           <div>
             <div class="zavx-sidebar-title">Zavx Sidebar</div>
             <p class="zavx-sidebar-sub">
-              Instant access to Zavx apps &amp; physics games in Tabspace.
+              Click <strong>Open Tab</strong> to view on the right side or <strong>Pop Out ↗</strong> for a new browser tab.
             </p>
           </div>
           <div class="zavx-quick-stack">
             <button type="button" class="zavx-quick-link" onclick="openInTabspace('Zavx Footy Manager', 'https://zavxmanager.pages.dev/')">
               <span>⚽ Zavx Manager</span>
-              <span>Tab ▸</span>
-            </button>
-            <button type="button" class="zavx-quick-link" onclick="openInTabspace('Zavx AI', 'https://zavxai.pages.dev/')">
-              <span>🤖 Zavx AI</span>
-              <span>Tab ▸</span>
+              <span>Right Tab ▸</span>
             </button>
             <button type="button" class="zavx-quick-link" onclick="openInTabspace('Zavx Tripper', 'https://zavxtrip-fall.pages.dev/')">
               <span>🪤 Zavx Tripper</span>
-              <span>Tab ▸</span>
+              <span>Right Tab ▸</span>
             </button>
             <button type="button" class="zavx-quick-link" onclick="openInTabspace('Zavx Doll', 'https://zavxdoll.pages.dev/')">
               <span>🪆 Zavx Doll</span>
-              <span>Tab ▸</span>
+              <span>Right Tab ▸</span>
+            </button>
+            <button type="button" class="zavx-quick-link" onclick="openInTabspace('Zavx AI', 'https://zavxai.pages.dev/')">
+              <span>🤖 Zavx AI</span>
+              <span>Right Tab ▸</span>
             </button>
           </div>
         </aside>
@@ -570,18 +680,16 @@
         <div class="zavx-row-panel">
           <div class="zavx-row-header">
             <div class="zavx-row-label">
-              <span>Zavx Originals &amp; Tools</span>
-              <span class="zavx-pill-tag">QUICK ACCESS ROW</span>
+              <span>Zavx Originals &amp; Features</span>
+              <span class="zavx-pill-tag">PRIORITY ROW</span>
             </div>
-            <span style="font-size:0.75rem;color:var(--muted);">Separate from external games below</span>
+            <span id="key-badge" style="font-size:0.75rem;color:var(--muted);">Access: Locked</span>
           </div>
           <div class="zavx-originals-row" id="zavx-originals-row"></div>
         </div>
       </section>
 
-      <div class="section-heading-row">
-        <h2 class="section-heading">All Games &amp; External Catalog</h2>
-      </div>
+      <h2 class="section-heading">All Games &amp; Catalog</h2>
 
       <div class="toolbar">
         <input
@@ -597,24 +705,38 @@
       <div class="games-grid" id="games-grid"></div>
     </main>
 
-    <aside class="tabspace" id="tabspace">
+    <aside class="tabspace" id="tabspace" aria-label="Right Side Tabspace">
       <div class="tabbar" id="tabbar"></div>
       <div class="tab-stage" id="tab-stage">
         <div class="empty-tabspace">
-          Open a tab from the top bar or launch a game into the right-side tabspace.
+          Click <strong>Open Tab</strong> on any game or Zavx tool to display it here on the right side of the screen.
         </div>
       </div>
     </aside>
   </div>
 
+  <div class="modal-backdrop" id="key-modal" onclick="if (event.target === this) closeKeyModal()">
+    <div class="modal-card">
+      <h2>Portal Access Key</h2>
+      <p>Enter the access key to unlock admin mode on Zavx tools.</p>
+      <input type="password" id="access-key-input" class="modal-input" placeholder="Enter access key" />
+      <div id="key-modal-msg"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeKeyModal()">Close</button>
+        <button type="button" class="btn btn-sm" onclick="verifyAccessKey()">Unlock</button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    const ACCESS_KEY = "Prime123";
     const DEFAULT_LOGO = "";
 
     const zavxOriginals = [
       { name: 'Zavx Footy Manager', category: 'Sports', logo: DEFAULT_LOGO, fallback: '⚽', url: 'https://zavxmanager.pages.dev/' },
-      { name: 'Zavx AI', category: 'Tools', logo: DEFAULT_LOGO, fallback: '🤖', url: 'https://zavxai.pages.dev/' },
       { name: 'Zavx Tripper', category: 'Simulation', logo: DEFAULT_LOGO, fallback: '🪤', url: 'https://zavxtrip-fall.pages.dev/' },
       { name: 'Zavx Doll', category: 'Simulation', logo: DEFAULT_LOGO, fallback: '🪆', url: 'https://zavxdoll.pages.dev/' },
+      { name: 'Zavx AI', category: 'Tools', logo: DEFAULT_LOGO, fallback: '🤖', url: 'https://zavxai.pages.dev/' },
       { name: 'Zavx Suggestions', category: 'Tools', logo: DEFAULT_LOGO, fallback: '💡', url: 'https://zavxsugg.pages.dev/' },
       { name: 'Zavx Spread', category: 'Tools', logo: DEFAULT_LOGO, fallback: '📊', url: 'https://zavxsp.pages.dev/' }
     ];
@@ -645,6 +767,40 @@
     let selectedCategory = "All";
     let tabs = [];
     let activeTabId = null;
+    let isUnlocked = false;
+
+    function scrollTopBar(delta) {
+      const nav = document.getElementById("topbar-nav");
+      nav.scrollBy({ left: delta, behavior: "smooth" });
+    }
+
+    function openKeyModal() {
+      document.getElementById("key-modal-msg").textContent = "";
+      document.getElementById("access-key-input").value = "";
+      document.getElementById("key-modal").classList.add("open");
+      document.getElementById("access-key-input").focus();
+    }
+
+    function closeKeyModal() {
+      document.getElementById("key-modal").classList.remove("open");
+    }
+
+    function verifyAccessKey() {
+      const val = document.getElementById("access-key-input").value;
+      const msgEl = document.getElementById("key-modal-msg");
+      if (val === ACCESS_KEY) {
+        isUnlocked = true;
+        sessionStorage.setItem("zavx_access_key", ACCESS_KEY);
+        document.getElementById("key-badge").textContent = "Access: Unlocked (Prime123)";
+        document.getElementById("btn-key").textContent = "🔓 Unlocked";
+        msgEl.className = "modal-msg-ok";
+        msgEl.textContent = "Access granted.";
+        setTimeout(closeKeyModal, 450);
+      } else {
+        msgEl.className = "modal-msg-err";
+        msgEl.textContent = "Invalid access key.";
+      }
+    }
 
     function applySavedTheme() {
       const isNavy = localStorage.getItem("zavx_portal_theme") === "navy";
@@ -752,7 +908,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                New Tab ↗
+                Pop Out ↗
               </a>
             </div>
           </div>
@@ -812,7 +968,7 @@
       if (!current) {
         stage.innerHTML = `
           <div class="empty-tabspace">
-            Open a tab from the top bar or launch a game into the right-side tabspace.
+            Click <strong>Open Tab</strong> on any game or Zavx tool to display it here on the right side of the screen.
           </div>
         `;
         return;
@@ -820,8 +976,13 @@
 
       stage.innerHTML = `
         <div class="tab-toolbar">
-          <span>${escapeHtml(current.url)}</span>
-          <a href="${escapeAttr(current.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-2);text-decoration:none;font-weight:700;">
+          <span>${escapeHtml(current.title)}</span>
+          <a
+            href="${escapeAttr(current.url)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="color:var(--accent-2);text-decoration:none;font-weight:700;"
+          >
             Pop Out ↗
           </a>
         </div>
@@ -839,6 +1000,12 @@
 
     function escapeAttr(str) {
       return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    if (sessionStorage.getItem("zavx_access_key") === ACCESS_KEY) {
+      isUnlocked = true;
+      document.getElementById("key-badge").textContent = "Access: Unlocked (Prime123)";
+      document.getElementById("btn-key").textContent = "🔓 Unlocked";
     }
 
     applySavedTheme();
